@@ -185,6 +185,14 @@ input.g.ok{border-color:var(--ok);animation:pop .4s}input.g.bad{border-color:var
 .star{border:0;background:none;padding:4px;min-width:52px;min-height:52px;transition:transform .2s}
 .star svg{width:48px;height:48px;display:block}.star path{fill:rgba(255,255,255,.25);stroke:#fff;stroke-width:1.5;transition:fill .2s}
 .star.on path{fill:var(--sun);stroke:var(--sun)}.star.on{transform:scale(1.15)}
+.stars.wrong .star path{fill:#ff6b5e;stroke:#fff}
+.stars.wrong .star{animation:shake .45s 2,drop .9s .9s ease-in forwards}
+.stars.wrong .star:nth-child(2){animation-delay:0s,1s}.stars.wrong .star:nth-child(3){animation-delay:0s,1.1s}.stars.wrong .star:nth-child(4){animation-delay:0s,1.2s}.stars.wrong .star:nth-child(5){animation-delay:0s,1.3s}
+@keyframes drop{to{transform:translateY(160px) rotate(80deg);opacity:0}}
+.bigx{width:96px;height:96px;margin:-6px auto 10px;border-radius:50%;background:#fff;color:#e0334a;display:grid;place-items:center;font-size:64px;font-weight:700;line-height:1;position:relative;z-index:1;animation:stamp .5s .25s cubic-bezier(.3,1.6,.5,1) both;box-shadow:0 0 0 8px rgba(255,255,255,.25)}
+@keyframes stamp{from{transform:scale(3) rotate(-20deg);opacity:0}}
+.flash{position:fixed;inset:0;background:#ff2d2d;pointer-events:none;z-index:3;animation:flash .6s ease-out forwards}
+@keyframes flash{from{opacity:.45}to{opacity:0}}
 .ans{background:rgba(255,255,255,.14);border-radius:22px;padding:20px;margin:8px auto 24px;max-width:30em;font-size:18px;position:relative;z-index:1;animation:up .5s both}
 .ans b{display:block;font-size:30px;color:var(--sun);animation:shake .5s .3s}
 .ans span[lang=fa]{font-family:Vazirmatn,Tahoma,sans-serif;font-size:22px;font-weight:600;color:var(--sun)}
@@ -194,6 +202,27 @@ input.g.ok{border-color:var(--ok);animation:pop .4s}input.g.bad{border-color:var
 .err{color:var(--sun);font-weight:600;min-height:1.6em;margin:0 0 10px;position:relative;z-index:1}
 .lock{font-size:80px;line-height:1;position:relative;z-index:1}
 .again{background:none;border:0;color:var(--mute);text-decoration:underline;min-height:44px;padding:0;margin-top:10px}
+</style>
+<style>
+.tour{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.tour .band{flex:none;padding-bottom:26px}
+.tour .tb{flex:1;padding-top:22px;padding-bottom:120px}
+.tour h1{font-size:clamp(28px,7vw,40px);margin:8px 0 0;position:relative;z-index:1}
+.tstep{font-size:14px;opacity:.9;position:relative;z-index:1}
+.mock{position:relative;z-index:1;margin-top:18px;background:rgba(255,255,255,.14);border-radius:20px;padding:16px;display:grid;gap:10px;justify-items:center;text-align:center}
+.mock .chip3{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
+.mock .c{background:#fff;color:var(--k);font-weight:600;border-radius:12px;padding:8px 12px;font-size:15px}
+.mock .arr{color:#fff;opacity:.8}
+.mcard{width:min(220px,80%);height:110px;border-radius:18px;background:#fff;color:var(--k);display:grid;place-items:center;font-weight:700;font-size:22px;transform:rotate(-4deg);box-shadow:0 8px 0 rgba(0,0,0,.15);animation:wob 3s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(4deg) translateX(10px)}}
+.mpop{background:#fff;color:#141a2b;border-radius:16px;padding:10px 14px;font-size:15px;text-align:left;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.mpop .u{text-decoration:underline dotted var(--acc) 2px;text-underline-offset:4px;font-weight:600}
+.mopt{background:#fff;color:#141a2b;border-radius:12px;padding:8px 14px;font-size:15px;width:min(260px,100%);text-align:left;border:2px solid transparent}
+.mopt.ok{border-color:#3ccf87}.mopt.bad{border-color:#ff7a70;animation:shake .6s 1s infinite}
+.tb ul{padding-left:20px}.tb li{margin:8px 0}
+.tdots{display:flex;gap:6px;justify-content:center;margin:0 auto}.tdots i{width:9px;height:9px;border-radius:50%;background:var(--line);transition:all .3s}.tdots i.on{background:var(--k);width:22px;border-radius:5px}
+.nav .tdots{flex:1}
+.tswipe{touch-action:pan-y}
 </style>
 <div id="sheet" hidden></div>
 
@@ -844,7 +873,7 @@ function home(){
 <main class="wrap anim"><div class="stats"><div class="s1"><b>${stk}</b><span>day streak</span></div><div class="s2"><b>${done}/${total}</b><span>lessons done</span></div><div class="s3"><b>${done?avg()+'%':'–'}</b><span>average score</span></div></div>
 <h2 class="lh">This week</h2><div class="list">${L.map((l,k)=>{const p=S.p[l.id],dn=p&&p.phase==='done',cur=k===i;
  return `<button class="row ${dn?'done':cur?'cur':''}" data-k="${l.kind}" data-act="open" data-i="${k}" ${!dn&&!cur?'disabled':''}><span class="n">${dn?'✓':l.day}</span><span class="t">${l.title}<small><span class="tag">${l.kind}</span>${l.book}</small></span><span class="s">${dn&&p.total?p.score+' / '+p.total:cur?'Today':''}</span></button>`}).join('')}</div>
-<footer><p>Your progress is saved on this phone, in this browser. Finished lessons can be opened again for practice.</p><details><summary>Back up or move progress</summary><p>Copy your progress code and keep it somewhere safe. To restore, paste a code and press Restore.</p><button class="btn ghost" data-act="copy">Copy my progress code</button><textarea id="code" rows="3" placeholder="Paste a progress code here"></textarea><button class="btn ghost" data-act="restore">Restore</button><p id="msg" role="status"></p></details><button class="again" data-act="replay">See the welcome again ❤️</button></footer></main>`}
+<footer><p>Your progress is saved on this phone, in this browser. Finished lessons can be opened again for practice.</p><details><summary>Back up or move progress</summary><p>Copy your progress code and keep it somewhere safe. To restore, paste a code and press Restore.</p><button class="btn ghost" data-act="copy">Copy my progress code</button><textarea id="code" rows="3" placeholder="Paste a progress code here"></textarea><button class="btn ghost" data-act="restore">Restore</button><p id="msg" role="status"></p></details><button class="again" data-act="showtour">How this app works</button><br><button class="again" data-act="replay">See the welcome again ❤️</button></footer></main>`}
 
 function review(){const pl=L[V.i-1],p=st(),n=pl.cards.length;CW=Object.assign({},ALLW,pl.words);app.dataset.k=pl.kind;
  if(!p.deck)p.deck=[...Array(n).keys()];
@@ -878,15 +907,32 @@ function lock(){app.dataset.k='Love';const ok=!!(window.crypto&&crypto.subtle);
  return `<header class="band intro"><div class="wrap">${floaters()}<span class="lock" role="img" aria-label="locked">🔐</span><h1>This app is for one special person</h1><div id="pwf"><label for="pw" class="hint">Enter the password to open it.<br><b>Hint:</b> the date we started talking, in the English calendar. Type it as 8 numbers: day, month, year.</label><input id="pw" class="pw" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="DDMMYYYY" aria-describedby="err"><p class="err" id="err" role="status">${ok?'':'Please open this link in Chrome or Safari.'}</p><button type="button" class="btn" id="pwgo" ${ok?'':'disabled'}>Open ❤️</button></div></div></header>`}
 function intro(){app.dataset.k='Love';const n=V.star||0,T=S.love;
  if(!V.step)return `<header class="band intro"><div class="wrap">${floaters()}<span class="bigheart" role="img" aria-label="heart">❤️</span><h1>${T.title}<em>${T.name}</em></h1><button class="btn" data-act="intro1">Continue →</button></div></header>`;
- return `<header class="band intro"><div class="wrap">${floaters()}<h1>${T.q}</h1><div class="stars" role="group" aria-label="Choose from 1 to 5 stars">${[1,2,3,4,5].map(k=>`<button class="star ${k<=n?'on':''}" data-act="star" data-n="${k}" aria-label="${k} star${k>1?'s':''}" ${n?'disabled':''}>${STAR}</button>`).join('')}</div>${n&&V.shown?`<div class="ans">${T.ans}</div><button class="btn" data-act="introdone">Start learning ❤️</button>`:''}</div></header>`}
-const VIEWS={home,review,learn,quiz,done,intro,lock};
+ return `<header class="band intro"><div class="wrap">${floaters()}<h1>${T.q}</h1>${V.shown?'<div class="flash"></div>':''}<div class="stars ${V.shown?'wrong':''}" role="group" aria-label="Choose from 1 to 5 stars">${[1,2,3,4,5].map(k=>`<button class="star ${k<=n?'on':''}" data-act="star" data-n="${k}" aria-label="${k} star${k>1?'s':''}" ${n?'disabled':''}>${STAR}</button>`).join('')}</div>${n&&V.shown?`<div class="bigx" aria-hidden="true">✗</div><div class="ans">${T.ans}</div><button class="btn" data-act="introdone">Start learning ❤️</button>`:''}</div></header>`}
+const TOUR=[
+ {k:'Love',h:'Welcome to your app',m:`<div class="chip3"><span class="c">1 · Review</span><span class="arr">→</span><span class="c">2 · Learn</span><span class="arr">→</span><span class="c">3 · Test</span></div><span>About 1 hour a day</span>`,
+  b:`<ul><li>Every day has one lesson, either <b>grammar</b> (blue) or <b>vocabulary</b> (green). The last day of each week is a <b>review</b> (purple).</li><li>Each day has three steps: a quick <b>review</b> of yesterday, today's <b>lesson</b>, and a short IELTS-style <b>test</b>.</li><li>Press the big orange button on the home screen and the app takes you to the right step.</li></ul>`},
+ {k:'Review',h:'Start with a review',m:`<div class="mcard">sedentary</div><div class="chip3"><span class="c">↺ Again</span><span class="c">✓ Knew it</span></div>`,
+  b:`<ul><li>Each day starts with <b>flashcards</b> from yesterday's lesson.</li><li><b>Tap</b> a card to turn it over and see the answer.</li><li><b>Swipe right</b> (or press ✓) if you knew it. <b>Swipe left</b> (or press ↺) to see it again later.</li><li>Then answer up to <b>5 quick questions</b> about yesterday.</li></ul>`},
+ {k:'Vocabulary',h:'Learn and tap words',m:`<div class="mpop">Exercise is good for your <span class="u">wellbeing</span>.</div><div class="mpop">😊 <b>wellbeing</b> · 🔊 Listen · فارسی</div>`,
+  b:`<ul><li>Read each part of the lesson, then press <b>Next</b>.</li><li><b>Tap any underlined word</b> to see a picture, its meaning and an example.</li><li>Press <b>🔊</b> to hear it, and <b>Persian · فارسی</b> to see the translation.</li><li>Vocabulary lessons end with a <b>word list</b> of all the new words.</li></ul>`},
+ {k:'Grammar',h:'Listen every day',m:`<div class="ep sfs" style="background:#fff;width:min(300px,100%);text-align:left;color:#141a2b"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span><span><b>Running (Part 1)</b><small>IELTS Speaking for Success</small></span><span class="go">Open ↗</span></div>`,
+  b:`<ul><li>At the end of each lesson there's a <b>Listen</b> page with a podcast episode on the same topic.</li><li>Press <b>Open ↗</b> to play it.</li><li>Listen <b>once without</b> the transcript, then <b>again with</b> it, and write down 5 useful phrases.</li></ul>`},
+ {k:'Review',h:'Take the test',m:`<div class="mopt ok">✓ I used to live near the sea.</div><div class="mopt bad">✗ I would live near the sea.</div>`,
+  b:`<ul><li>The test has real IELTS question types: <b>fill the gap</b>, <b>choose the answer</b>, <b>True / False / Not Given</b>, and <b>matching</b> (drag each meaning into its box).</li><li>Press <b>Check answers</b>. Green is right, red is wrong, and every answer comes with a short explanation.</li><li>Then press <b>Finish lesson</b>. 🎉</li></ul>`},
+ {k:'Love',h:'Your progress',m:`<div class="chip3"><span class="c">🔥 3-day streak</span><span class="c">5/8 lessons</span><span class="c">86%</span></div>`,
+  b:`<ul><li>You can stop at any time. Next time, the app <b>continues exactly where you stopped</b>.</li><li>One lesson a day is enough. When you finish, it says <b>See you tomorrow</b>, but you can start the next one if you have time.</li><li>Keep your <b>streak</b> going by studying every day. Finished lessons can be opened again for practice.</li><li>Tip: use <b>Share → Add to Home Screen</b> so the app sits on your phone like a normal app.</li></ul>`}];
+function tour(){const t=V.t||0,s=TOUR[t],last=t===TOUR.length-1;app.dataset.k=s.k;
+ return `<div class="tour"><header class="band"><div class="wrap"><div class="top"><b>How this app works</b><button class="back" data-act="tourdone">Skip</button></div><div class="tswipe"><p class="tstep">Step ${t+1} of ${TOUR.length}</p><h1>${s.h}</h1><div class="mock">${s.m}</div></div></div></header><main class="wrap tb anim tswipe">${s.b}</main></div>`+nav(t?`<button class="btn ghost" data-act="tour" data-d="-1">Back</button>`:none,`<div class="tdots">${TOUR.map((_,j)=>`<i class="${j===t?'on':''}"></i>`).join('')}</div><button class="btn" data-act="${last?'tourdone':'tour'}" data-d="1">${last?'Let\'s start ❤️':'Next →'}</button>`)}
+const VIEWS={home,review,learn,quiz,done,intro,lock,tour};
 function render(){app.innerHTML=VIEWS[V.v]()}
 
 /* ---------- actions ---------- */
 function act(a,d,el){const y=scrollY;let top=true;
  if(a==='intro1'){V={v:'intro',step:1};save();render();scrollTo(0,0);return}
- else if(a==='star'){if(V.star)return;V.star=+d.n;render();setTimeout(()=>{V.shown=true;render();confetti(true)},calm?0:700);return}
- else if(a==='introdone'){S.intro=true;V={v:'home',i:0,pr:false}}
+ else if(a==='star'){if(V.star)return;V.star=+d.n;render();setTimeout(()=>{V.shown=true;render();try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}},calm?0:700);return}
+ else if(a==='introdone'){S.intro=true;V=S.tour?{v:'home',i:0,pr:false}:{v:'tour',t:0}}
+ else if(a==='tour'){V.t=Math.max(0,Math.min(TOUR.length-1,(V.t||0)+(+d.d)))}
+ else if(a==='tourdone'||a==='showtour'){if(a==='tourdone'){S.tour=true;V={v:'home',i:0,pr:false}}else V={v:'tour',t:0}}
  else if(a==='replay'){V=S.love?{v:'intro',step:0}:{v:'lock'}}
  else if(a==='home'){V={v:'home',i:0,pr:false}}
  else if(a==='go'){if(S.i>=L.length)V={v:'home',i:0,pr:false};else{const p=ps(S.i);V={v:p.phase==='done'?'home':p.phase,i:S.i,pr:false}}}
@@ -934,14 +980,16 @@ function restore(){try{const o=JSON.parse(decodeURIComponent(escape(atob(documen
 
 /* ---------- pointer: swipe cards, drag chips ---------- */
 let D=null;
-app.addEventListener('pointerdown',e=>{const card=e.target.closest('.card3d'),chip=e.target.closest('.mchip');
+app.addEventListener('pointerdown',e=>{const card=e.target.closest('.card3d'),chip=e.target.closest('.mchip');if(V.v==='tour'&&e.target.closest('.tswipe')&&!e.target.closest('button')){D={type:'tour',x0:e.clientX,y0:e.clientY};return}
  if(card)D={type:'card',el:card,x0:e.clientX,y0:e.clientY,dx:0};
  else if(chip){D={type:'chip',el:chip,x0:e.clientX,y0:e.clientY,moved:false,ghost:null};if(e.pointerType==='mouse')e.preventDefault()}});
 addEventListener('pointermove',e=>{if(!D)return;const dx=e.clientX-D.x0,dy=e.clientY-D.y0;
+ if(D.type==='tour')return;
  if(D.type==='card'){if(Math.abs(dx)<8&&!D.drag)return;D.drag=true;D.dx=dx;D.el.classList.add('drag');D.el.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;D.el.classList.toggle('yes',dx>60);D.el.classList.toggle('no',dx<-60)}
  else{if(!D.moved&&Math.hypot(dx,dy)<8)return;if(!D.moved){D.moved=true;D.ghost=D.el.cloneNode(true);D.ghost.classList.add('ghostchip','on');document.body.appendChild(D.ghost)}
   D.ghost.style.left=e.clientX+'px';D.ghost.style.top=e.clientY+'px';document.querySelectorAll('.slot.hot').forEach(s=>s.classList.remove('hot'));const s=document.elementFromPoint(e.clientX,e.clientY);const sl=s&&s.closest('.slot');if(sl&&sl.dataset.g===D.el.dataset.g)sl.classList.add('hot')}});
 function endDrag(e){if(!D)return;const d=D;D=null;
+ if(d.type==='tour'){if(!e)return;const dx=e.clientX-d.x0,dy=e.clientY-d.y0;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){const t=(V.t||0)+(dx<0?1:-1);if(t>=0&&t<TOUR.length){V.t=t;render();scrollTo(0,0)}}return}
  if(d.type==='card'){if(!d.drag)return;suppress=true;setTimeout(()=>suppress=false,50);const el=d.el;el.classList.remove('drag');
   if(Math.abs(d.dx)>90){el.style.transform=`translateX(${d.dx>0?600:-600}px) rotate(${d.dx>0?25:-25}deg)`;setTimeout(()=>act(d.dx>0?'know':'again',{},el),calm?0:220)}else{el.style.transform='';el.classList.remove('yes','no')}}
  else if(d.moved){suppress=true;setTimeout(()=>suppress=false,50);d.ghost.remove();document.querySelectorAll('.slot.hot').forEach(s=>s.classList.remove('hot'));
