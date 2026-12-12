@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IELTS Daily</title>
+<meta name="claude:search" content="A colourful daily English study app for IELTS preparation. Each day starts with swipeable 3D flashcards and a few questions on the previous lesson, then an illustrated vocabulary or grammar lesson where words can be tapped for a picture, pronunciation, English meaning and Persian translation, then an auto-marked IELTS-style test with drag-and-drop matching, a score ring, streaks and confetti. Similar to Duolingo-style learning apps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Vazirmatn:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1120);--ink:light-dark(#141a2b,#eef1f8);--mute:light-dark(#596277,#9ba4ba);--line:light-dark(#e3e7f0,#283250);--acc:#ff5a36;--sun:#ffc83d;--sunS:light-dark(#fff6da,#2b2512);--ok:light-dark(#0c8a4d,#3ccf87);--bad:light-dark(#d2342a,#ff7a70);
+--g:#2148c0;--gS:light-dark(#e9eefe,#17203f);--v:#0b8a75;--vS:light-dark(#dcf5ee,#0f2722);--r:#7438c4;--rS:light-dark(#f1e8fd,#221636);--k:var(--g);--kS:var(--gS)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[data-k=Vocabulary]{--k:var(--v);--kS:var(--vS)}[data-k=Love]{--k:#d92e63;--kS:light-dark(#ffe6ee,#33121e)}[data-k=Review]{--k:var(--r);--kS:var(--rS)}[data-k=Grammar]{--k:var(--g);--kS:var(--gS)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+h1{font-size:clamp(30px,7.5vw,46px);line-height:1.06;margin:10px 0 8px;font-weight:700}
+h2{font-size:24px;line-height:1.2;margin:0 0 12px;font-weight:600}
+.mute{color:var(--mute)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.band{background:var(--k);color:#fff;padding:16px 0 28px;position:relative;overflow:hidden}
+.band::after{content:"";position:absolute;right:-60px;bottom:-80px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08)}
+.band.sm{padding:12px 0 18px}
+.band.full{min-height:100vh;min-height:100dvh;padding-top:22px}
+.top{display:flex;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap;position:relative;z-index:1}
+.top b{font-size:17px;margin-right:auto}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:14px;padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.18)}
+.pill.sun{background:var(--sun);color:#3a2a00;font-weight:600}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,150px);gap:12px;align-items:center;position:relative;z-index:1;margin-top:10px}
+.hero .art svg{width:100%;height:auto;display:block}
+@media(max-width:420px){.hero{grid-template-columns:minmax(0,1fr) 96px}}
+.subt{opacity:.94;margin:0}.subt small{opacity:.85;font-size:14px}
+.steps{display:flex;gap:6px;margin:16px 0;flex-wrap:wrap}
+.steps span{font-size:14px;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.14)}
+.steps .now{background:#fff;color:var(--k);font-weight:600}
+.steps .did{background:rgba(255,255,255,.32)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 22px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-weight:600;box-shadow:0 4px 0 #c8401f;transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #c8401f}
+.btn.ghost{background:transparent;border:2px solid currentColor;color:inherit;box-shadow:none}
+.btn.soft{background:var(--kS);color:var(--k);box-shadow:none}
+.band .btn.ghost{color:#fff}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;position:relative;z-index:1}
+.back{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:10px;padding:0 12px;min-height:40px;font-size:14px}
+.bt{color:#fff;margin:10px 0 0;font-size:22px;position:relative;z-index:1}
+.bar{display:flex;gap:4px;margin-top:14px;position:relative;z-index:1}.bar i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.25);transition:background .3s}.bar i.on{background:var(--sun)}
+.anim>*{animation:up .4s ease both}.anim>*:nth-child(2){animation-delay:.05s}.anim>*:nth-child(3){animation-delay:.1s}.anim>*:nth-child(4){animation-delay:.15s}.anim>*:nth-child(n+5){animation-delay:.2s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.spin{transform-box:view-box;transform-origin:110px 66px;animation:spin 8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.float{animation:float 3s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px)}}
+.beat{transform-box:fill-box;transform-origin:center;animation:beat 1.2s ease-in-out infinite}@keyframes beat{15%{transform:scale(1.12)}30%{transform:scale(1)}}
+.twinkle{animation:tw 1.8s ease-in-out infinite}.twinkle:nth-of-type(2n){animation-delay:.6s}@keyframes tw{50%{opacity:.25}}
+</style>
+<div id="app"><div class="band"><div class="wrap"><div class="top"><b>IELTS Daily</b></div><h1>Loading today's lesson…</h1></div></div></div>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 6px}
+.stats div{border-radius:16px;padding:12px;text-align:center;line-height:1.2}
+.stats b{display:block;font-size:26px;font-weight:700}.stats span{font-size:13px}
+.s1{background:var(--sunS)}.s1 b{color:#c88a00}.s2{background:var(--vS)}.s2 b{color:var(--v)}.s3{background:var(--gS)}.s3 b{color:var(--g)}
+.lh{margin:24px 0 4px;font-size:20px}
+.row{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 0;min-height:66px}
+.row .n{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--kS);color:var(--k);font-weight:700}
+.row.cur .n{background:var(--acc);color:#fff;animation:beat 2s ease-in-out infinite}
+.row.done .n{background:var(--k);color:#fff}
+.row[disabled]{opacity:.5;cursor:default}
+.row .t{flex:1;line-height:1.35}.row .t small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--k);background:var(--kS);border-radius:99px;padding:1px 8px;margin-right:4px}
+.row .s{font-size:14px;color:var(--mute);flex:none}
+footer{color:var(--mute);font-size:15px;padding:26px 0 48px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--ink);font-weight:500}
+textarea{width:100%;margin:10px 0;border-radius:10px;border:2px solid var(--line);background:var(--bg);padding:8px;font-size:16px}
+footer .btn{margin-top:8px;min-height:44px}
+</style>
+
+<style>
+.sec{padding-top:22px;padding-bottom:130px}
+.sec p,.sec li{max-width:66ch}.sec li{margin:6px 0}
+.sh2{display:flex;align-items:center;gap:10px}
+.sn{flex:none;width:34px;height:34px;border-radius:10px;background:var(--k);color:#fff;display:grid;place-items:center;font-size:17px}
+.ex{background:var(--kS);border-left:5px solid var(--k);padding:12px 14px;border-radius:0 14px 14px 0;margin:14px 0}
+.tip{background:var(--sunS);border-radius:14px;padding:10px 14px 10px 46px;margin:16px 0;font-size:16px;position:relative}
+.tip::before{content:"";position:absolute;left:14px;top:13px;width:20px;height:20px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px color-mix(in srgb,var(--sun) 35%,transparent)}
+.fam{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0;border-radius:12px;overflow:hidden}
+.fam th{background:var(--k);color:#fff;font-weight:600}
+.fam th,.fam td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.fam tr:nth-child(odd) td{background:var(--kS)}
+.w{background:none;border:0;padding:0;font-weight:500;text-decoration:underline dotted var(--acc) 2px;text-underline-offset:4px;border-radius:4px}
+.w:hover{background:var(--kS)}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.wcard{border:0;background:var(--kS);border-radius:16px;padding:14px 10px;display:grid;justify-items:center;gap:4px;text-align:center;line-height:1.25;transition:transform .15s}
+.wcard:active{transform:scale(.96)}
+.wcard i{font-style:normal;font-size:34px}
+.listen{display:grid;gap:10px;margin:14px 0}
+.ep{display:flex;gap:12px;align-items:center;padding:14px;border-radius:16px;background:var(--kS);color:inherit;text-decoration:none}
+.ep .ic{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff}
+.ep.sfs .ic{background:#e2475b}.ep.bbc .ic{background:#1b1b1b}
+.ep b{display:block;line-height:1.3}.ep small{color:var(--mute);font-size:14px}
+.ep .go{margin-left:auto;flex:none;font-weight:600;color:var(--acc)}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom));z-index:5}
+.nav .wrap{display:flex;gap:10px;justify-content:space-between;align-items:center}
+</style>
+
+<style>
+.deck{perspective:1200px;margin:8px 0 24px}
+.card3d{display:block;width:100%;height:260px;border:0;background:none;padding:0;touch-action:pan-y;transition:transform .25s}
+.card3d.drag{transition:none}
+.inner{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,1.3,.5,1)}
+.card3d.on .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:24px;display:grid;place-items:center;padding:24px;text-align:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cf{background:var(--k);color:#fff;font-size:27px;font-weight:700;line-height:1.25;box-shadow:0 10px 0 color-mix(in srgb,var(--k) 55%,#000)}
+.cb{background:var(--kS);color:var(--ink);font-size:19px;line-height:1.5;transform:rotateY(180deg);box-shadow:0 10px 0 var(--line)}
+.cb small{color:var(--k);font-weight:600;font-size:15px}
+.card3d.yes .face{outline:4px solid var(--ok)}.card3d.no .face{outline:4px solid var(--sun)}
+.dots{display:flex;gap:6px;justify-content:center;margin:12px 0}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--k)}
+.cbtn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.skip{display:block;margin:14px auto 0;background:none;border:0;color:var(--mute);text-decoration:underline;min-height:44px}
+</style>
+
+<style>
+.ins{font-weight:600;margin:26px 0 8px;color:var(--k)}
+.pass{background:var(--kS);padding:12px 16px;border-radius:16px;font-size:16px}
+.q{padding:14px 0;border-bottom:1px solid var(--line)}
+.q>p{margin:0 0 10px}
+.num{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:8px;background:var(--k);color:#fff;font-size:14px;margin-right:8px;vertical-align:1px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;padding:10px 14px;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--bg);box-shadow:0 3px 0 var(--line);transition:transform .1s}
+.opt:active{transform:translateY(2px)}
+.opt.sel{border-color:var(--k);background:var(--kS);box-shadow:0 3px 0 var(--k)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent);box-shadow:0 3px 0 var(--ok);animation:pop .4s}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent);box-shadow:0 3px 0 var(--bad);animation:shake .4s}
+@keyframes pop{50%{transform:scale(1.04)}}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.opt[disabled]{cursor:default}
+.tf{grid-template-columns:repeat(3,minmax(0,1fr))}.tf .opt{text-align:center;padding:10px 4px}
+input.g{font-size:16px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);border-bottom-width:4px;background:var(--bg);min-height:44px;width:min(8.5em,100%);margin:0 4px}
+input.g:focus{border-color:var(--k)}
+input.g.ok{border-color:var(--ok);animation:pop .4s}input.g.bad{border-color:var(--bad);animation:shake .4s}
+.fb{font-size:15px;margin:8px 0 0}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.tray{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-radius:16px;background:var(--sunS);margin:4px 0 6px;min-height:64px}
+.mchip{border:2px solid var(--sun);background:var(--bg);border-radius:12px;padding:8px 12px;min-height:44px;touch-action:none;user-select:none;-webkit-user-select:none;font-size:15px;box-shadow:0 3px 0 var(--sun)}
+.mchip.on{background:var(--sun);color:#3a2a00;transform:translateY(-2px)}
+.ghostchip{position:fixed;z-index:30;pointer-events:none;transform:translate(-50%,-60%) rotate(-3deg);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.slot{width:100%;min-height:50px;border-radius:14px;border:2px dashed var(--line);background:none;text-align:left;padding:8px 12px;color:var(--mute);font-size:15px}
+.slot.full{border-style:solid;border-color:var(--k);background:var(--kS);color:var(--ink)}
+.slot.hot{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.slot.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ink)}.slot.bad{border-color:var(--bad);color:var(--ink)}
+.score{display:flex;align-items:center;gap:16px;background:var(--k);color:#fff;border-radius:20px;padding:14px 18px;margin:6px 0 10px;font-size:16px}
+.ring{flex:none;width:92px;height:92px}
+.ring .fg{stroke-dasharray:var(--c);stroke-dashoffset:var(--o);animation:ring 1s ease-out both;transform:rotate(-90deg);transform-box:view-box;transform-origin:46px 46px}
+@keyframes ring{from{stroke-dashoffset:var(--c)}}
+.ring text{font:700 22px Lexend,system-ui,sans-serif;fill:#fff}
+</style>
+
+<style>
+#sheet{position:fixed;inset:0;background:rgba(8,12,28,.5);display:flex;align-items:flex-end;z-index:20;animation:fade .2s}
+#sheet[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+#sheet .in{background:var(--bg);width:100%;max-width:720px;margin:0 auto;border-radius:26px 26px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom));animation:slide .3s cubic-bezier(.2,1.2,.4,1)}
+@keyframes slide{from{transform:translateY(100%)}}
+.wh{display:flex;gap:14px;align-items:center}
+.pic{flex:none;width:72px;height:72px;border-radius:22px;display:grid;place-items:center;font-size:40px;background:var(--kS);animation:pop .5s}
+.wh h2{margin:0}.wh p{margin:2px 0 0}
+.x{margin-left:auto;flex:none;width:44px;height:44px;border-radius:12px;border:0;background:var(--kS);font-size:24px;line-height:1}
+.exs{color:var(--mute)}
+.wb{display:flex;gap:8px;flex-wrap:wrap}.wb .btn{min-height:44px;padding:0 16px}
+.fa{font-family:Vazirmatn,Tahoma,sans-serif;direction:rtl;text-align:right;font-size:21px;background:var(--sunS);padding:10px 14px;border-radius:14px;margin:12px 0 0;animation:up .3s}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:40}
+</style>
+<style>
+.intro{min-height:100vh;min-height:100dvh;display:grid;align-content:center;text-align:center;padding:40px 0}
+.intro h1{font-size:clamp(26px,6.5vw,40px);line-height:1.2;margin:18px auto 26px;max-width:22ch;position:relative;z-index:1}
+.intro h1 em{font-style:normal;color:var(--sun);display:block;font-size:1.25em;margin-top:8px}
+.bigheart{font-size:120px;line-height:1;display:inline-block;animation:beat 1.3s ease-in-out infinite;position:relative;z-index:1}
+.fh{position:absolute;font-size:26px;opacity:.5;animation:rise 7s linear infinite}
+@keyframes rise{from{transform:translateY(40vh)}to{transform:translateY(-70vh);opacity:0}}
+.stars{display:flex;justify-content:center;gap:6px;margin:26px 0;position:relative;z-index:1}
+.star{border:0;background:none;padding:4px;min-width:52px;min-height:52px;transition:transform .2s}
+.star svg{width:48px;height:48px;display:block}.star path{fill:rgba(255,255,255,.25);stroke:#fff;stroke-width:1.5;transition:fill .2s}
+.star.on path{fill:var(--sun);stroke:var(--sun)}.star.on{transform:scale(1.15)}
+.ans{background:rgba(255,255,255,.14);border-radius:22px;padding:20px;margin:8px auto 24px;max-width:30em;font-size:18px;position:relative;z-index:1;animation:up .5s both}
+.ans b{display:block;font-size:30px;color:var(--sun);animation:shake .5s .3s}
+.ans span[lang=fa]{font-family:Vazirmatn,Tahoma,sans-serif;font-size:22px;font-weight:600;color:var(--sun)}
+.intro .btn{margin:0 auto;position:relative;z-index:1}
+.pw{font-size:22px;letter-spacing:4px;text-align:center;width:min(12em,100%);padding:10px;border-radius:14px;border:0;margin:6px auto 14px;display:block;position:relative;z-index:1;color:#141a2b;background:#fff}
+.hint{display:block;background:rgba(255,255,255,.14);border-radius:16px;padding:12px 16px;margin:0 auto 18px;max-width:28em;font-size:16px;position:relative;z-index:1}
+.err{color:var(--sun);font-weight:600;min-height:1.6em;margin:0 0 10px;position:relative;z-index:1}
+.lock{font-size:80px;line-height:1;position:relative;z-index:1}
+.again{background:none;border:0;color:var(--mute);text-decoration:underline;min-height:44px;padding:0;margin-top:10px}
+</style>
+<div id="sheet" hidden></div>
+
+<script>
+/* IELTS Daily — lesson content. Original material written to follow the topics and
+   grammar points of the week-2 study plan (Grammar for IELTS / IELTS Vocabulary up to 6.0).
+   To add lessons, append objects to LESSONS with a new unique id. */
+window.LESSONS = [
+
+/* ───────── Day 1 · Grammar Unit 2 ───────── */
+{
+id: "w2d1", listen: [{"src": "BBC 6 Minute English", "title": "Was Christmas better in the past?", "url": ""}], art: "time", week: 2, day: 1, kind: "Grammar", book: "Grammar for IELTS · Unit 2",
+title: "Past tenses",
+sub: "Past simple, past continuous, used to and would",
+words: {
+  stateverb: { pic: "🧠", w: "state verb", pos: "grammar term", en: "A verb for a state, feeling, opinion or ownership (know, like, want, own, believe), not an action. It is not normally used in continuous tenses.", ex: "I knew the answer. (not: I was knowing)", fa: "فعل حالتی؛ فعلی که حالت، احساس یا مالکیت را نشان می‌دهد و معمولاً به شکل استمراری به کار نمی‌رود" },
+  habit: { pic: "🔁", w: "habit", pos: "noun", en: "Something you do regularly, often without thinking about it.", ex: "Reading before bed is a good habit.", fa: "عادت" },
+  interrupt: { pic: "✋", w: "interrupt", pos: "verb", en: "To stop something while it is happening.", ex: "A phone call interrupted our dinner.", fa: "قطع کردن (کاری که در جریان است)" },
+  background: { pic: "🖼️", w: "background", pos: "noun", en: "The situation around the main events of a story.", ex: "Use the past continuous to describe the background of a story.", fa: "پس‌زمینه" }
+},
+sections: [
+{ h: "Past simple", body: `
+<p>Use the past simple for <b>finished actions at a finished time</b> in the past. We usually say or know when it happened.</p>
+<div class="ex">We <b>moved</b> to Isfahan in 2015.<br>I <b>didn't go</b> out last night.<br><b>Did</b> you <b>enjoy</b> the film?</div>
+<p>Regular verbs add <b>-ed</b> (work → worked, study → studied). Many common verbs are irregular (go → went, see → saw, buy → bought), so learn them as a list.</p>
+<p>Time words: <i>yesterday, last week, in 2019, three years ago, when I was a child</i>.</p>
+<div class="tip"><b>IELTS Writing Task 1:</b> charts about the past need the past simple. <i>In 2010, sales <b>rose</b> to 4 million and then <b>fell</b> slightly.</i></div>` },
+{ h: "Past continuous", body: `
+<p>Form: <b>was / were + -ing</b>. Use it for an action <b>in progress</b> at a moment in the past, and to describe the [[background]] of a story.</p>
+<div class="ex">At 9 pm yesterday I <b>was studying</b>.<br>The sun <b>was shining</b> and people <b>were walking</b> by the river.</div>
+<p>A long action in the past continuous is often [[interrupted|interrupt]] by a short action in the past simple:</p>
+<div class="ex">I <b>was cooking</b> when the lights <b>went</b> out.<br><b>While</b> she <b>was living</b> in Shiraz, she <b>learned</b> to swim.</div>
+<div class="tip"><b>while</b> + the long action (continuous) · <b>when</b> + the short action (simple)</div>
+<p>[[State verbs|stateverb]] such as know, like, want, own and understand are not normally used in the continuous: <i>I <b>knew</b> him well</i>, not <s>I was knowing him</s>.</p>` },
+{ h: "used to and would", body: `
+<p>Both talk about the past that is <b>no longer true</b>.</p>
+<p><b>used to + verb</b>: past [[habits|habit]] <u>and</u> past states.</p>
+<div class="ex">I <b>used to play</b> football every weekend. (habit)<br>We <b>used to live</b> near the sea. (state)<br>I <b>didn't use to</b> like coffee.<br><b>Did</b> you <b>use to</b> walk to school?</div>
+<p><b>would + verb</b>: only repeated past <u>actions</u>, not states. It often sounds like telling a story.</p>
+<div class="ex">Every summer we <b>would visit</b> my grandparents.<br><s>We would live near the sea.</s> ✗ (live is a state)</div>
+<div class="tip">In negatives and questions, write <b>use to</b> without -d: <i>didn't use to</i>, <i>Did you use to…?</i></div>` },
+{ h: "Watch out", body: `
+<ul>
+<li><b>used to</b> or <b>be used to</b>? <i>I used to work at night</i> = I did in the past, not now. <i>I'm used to working at night</i> = it is normal for me now (be used to + -ing).</li>
+<li>Don't use <b>used to</b> for one single event: <i>I <b>went</b> to Istanbul in 2019</i>, not <s>I used to go to Istanbul in 2019</s>.</li>
+<li>Don't use <b>used to</b> for the present: <s>I use to drink tea every day</s> → <i>I usually drink tea every day</i>.</li>
+</ul>
+<div class="tip"><b>IELTS Speaking Part 2:</b> "Describe a time when…" Use the past simple for the main events, the past continuous for the background, and used to for how things were. <i>When I <b>was</b> a child, we <b>used to</b> spend every summer by the Caspian. One day, while we <b>were swimming</b>, a storm <b>started</b>…</i></div>` }
+],
+cards: [
+  { f: "Past simple", b: "A finished action at a finished time.<br><i>We moved here in 2015.</i>" },
+  { f: "Past continuous", b: "was / were + -ing: an action in progress, or the background.<br><i>It was raining when I left.</i>" },
+  { f: "when or while?", b: "<b>while</b> + the long action (continuous)<br><b>when</b> + the short action (simple)<br><i>While I was cooking, the phone rang.</i>" },
+  { f: "used to", b: "Past habits <b>and</b> states that are not true now.<br><i>I used to have long hair.</i>" },
+  { f: "would", b: "Repeated past <b>actions</b> only, never states.<br><i>Every Friday we would go to the park.</i>" }
+],
+review: [
+  { t: "mc", q: "When I ___ home, it started to rain.", o: ["walked", "was walking", "used to walk"], a: 1, why: "A long action (walking) interrupted by a short one (started)." },
+  { t: "gap", q: "She ___ (not like) vegetables when she was young.", a: ["didn't like", "did not like", "didn't use to like", "did not use to like"], why: "Past simple negative: didn't + verb. \"didn't use to like\" is also correct." },
+  { t: "mc", q: "Which sentence is correct?", o: ["We would live near the sea.", "We used to live near the sea.", "We would to live near the sea."], a: 1, why: "live is a state, so use used to. would is only for repeated actions." },
+  { t: "mc", q: "While I ___ dinner, the lights went out.", o: ["cooked", "was cooking", "would cook"], a: 1, why: "while + the long action in the past continuous." },
+  { t: "mc", q: "\"I used to drink coffee.\" Do I drink coffee now?", o: ["Yes", "No", "We can't know"], a: 1, why: "used to = true in the past, not true now." }
+],
+quiz: [
+  { instr: "Questions 1–4. Complete each sentence with the correct form of the verb in brackets.", qs: [
+    { t: "gap", q: "In 2018, the number of tourists ___ (rise) to two million.", a: ["rose"], why: "Finished time (2018) → past simple. rise → rose is irregular." },
+    { t: "gap", q: "At 8 o'clock last night, I ___ (watch) a film.", a: ["was watching"], why: "An action in progress at a past moment → past continuous." },
+    { t: "gap", q: "When we were children, my grandmother ___ (tell) us a story every night.", a: ["used to tell", "would tell", "told"], why: "A repeated past action: used to tell, would tell or simply told." },
+    { t: "gap", q: "The phone rang while I ___ (have) a shower.", a: ["was having"], why: "while + the long, interrupted action → past continuous." }
+  ]},
+  { instr: "Questions 5–8. Choose the correct answer.", qs: [
+    { t: "mc", q: "I ___ in a big city, but now I live in a small town.", o: ["used to live", "would live", "am used to living"], a: 0, why: "live is a state, so use used to, not would." },
+    { t: "mc", q: "Which question is correct?", o: ["Did you used to play football?", "Did you use to play football?", "Were you use to play football?"], a: 1, why: "After did, write use to without -d." },
+    { t: "mc", q: "I ___ the answer, so I put my hand up.", o: ["was knowing", "knew", "would know"], a: 1, why: "know is a state verb, so it is not used in the continuous." },
+    { t: "mc", q: "Speaking Part 2: \"Describe a time you got lost.\" Which is the best start?", o: ["Last summer I travel in Turkey and I lose my way.", "Last summer I was travelling in Turkey when I lost my way.", "Last summer I used to travel in Turkey when I was losing my way."], a: 1, why: "Background in the past continuous, the main event in the past simple." }
+  ]}
+]
+},
+
+/* ───────── Day 2 · Vocabulary Unit 3 (part 1) ───────── */
+{
+id: "w2d2", listen: [{"src": "BBC 6 Minute English", "title": "What's your favourite snack?", "url": "https://www.bbc.co.uk/learningenglish/features/6-minute-english_2025/ep-250821"}], art: "diet", week: 2, day: 2, kind: "Vocabulary", book: "IELTS Vocabulary · Unit 3",
+title: "Keeping fit: diet",
+sub: "Food, nutrition and healthy eating",
+words: {
+  balanced: { pic: "🥗", w: "balanced diet", pos: "noun phrase", en: "A diet with the right amounts of all the different kinds of food.", ex: "Fruit and vegetables are part of a balanced diet.", fa: "رژیم غذایی متعادل" },
+  nutrition: { pic: "🍎", w: "nutrition", pos: "noun", en: "The food your body needs to be healthy and grow, or the study of this.", ex: "Good nutrition is important for children.", fa: "تغذیه" },
+  nutritious: { pic: "🥦", w: "nutritious", pos: "adjective", en: "Containing many of the substances your body needs.", ex: "Lentils are cheap and very nutritious.", fa: "مغذی" },
+  nutrient: { pic: "🥕", w: "nutrient", pos: "noun", en: "A substance in food that helps living things grow and stay healthy.", ex: "Vegetables are full of nutrients.", fa: "ماده مغذی" },
+  protein: { pic: "🥚", w: "protein", pos: "noun", en: "A substance in meat, eggs, beans and other foods that the body needs to build muscle.", ex: "Eggs are a good source of protein.", fa: "پروتئین" },
+  carbs: { pic: "🍞", w: "carbohydrates", pos: "noun (plural)", en: "Substances in foods such as bread, rice and potatoes that give the body energy. Informal: carbs.", ex: "Rice and bread are high in carbohydrates.", fa: "کربوهیدرات‌ها" },
+  fibre: { pic: "🌾", w: "fibre", pos: "noun", en: "The part of plants (fruit, vegetables, whole grains) that helps food move through the body. US spelling: fiber.", ex: "Brown bread contains more fibre than white bread.", fa: "فیبر" },
+  satfat: { pic: "🧈", w: "saturated fat", pos: "noun", en: "A type of fat, found in butter, cheese and fatty meat, that is bad for the heart in large amounts.", ex: "Try to eat less saturated fat.", fa: "چربی اشباع‌شده" },
+  processed: { pic: "🍟", w: "processed food", pos: "noun phrase", en: "Food changed in a factory, often with added sugar, salt or chemicals.", ex: "Crisps and ready meals are processed foods.", fa: "غذای فرآوری‌شده" },
+  portion: { pic: "🍽️", w: "portion", pos: "noun", en: "The amount of food for one person or one meal.", ex: "Restaurant portions are often very large.", fa: "پرس؛ مقدار غذا برای یک نفر" },
+  calorie: { pic: "🔥", w: "calorie", pos: "noun", en: "A unit for measuring the energy in food.", ex: "A can of cola has about 140 calories.", fa: "کالری" },
+  obesity: { pic: "⚖️", w: "obesity", pos: "noun", en: "Being so overweight that it is dangerous for your health. Adjective: obese.", ex: "Childhood obesity is rising in many countries.", fa: "چاقی مفرط" },
+  consume: { pic: "😋", w: "consume", pos: "verb", en: "(formal) To eat or drink. Noun: consumption.", ex: "Sugar consumption has doubled since 1980.", fa: "مصرف کردن" },
+  deficiency: { pic: "📉", w: "deficiency", pos: "noun", en: "A lack of something your body needs. Adjective: deficient.", ex: "Vitamin D deficiency is common in winter.", fa: "کمبود" },
+  cutdown: { pic: "✂️", w: "cut down on", pos: "phrasal verb", en: "To eat, drink or use less of something.", ex: "I'm trying to cut down on sugar.", fa: "کم کردن مصرف چیزی" },
+  richin: { pic: "🍊", w: "rich in", pos: "adjective phrase", en: "Containing a lot of something good.", ex: "Oranges are rich in vitamin C.", fa: "سرشار از" }
+},
+sections: [
+{ h: "What we eat", body: `
+<p>Doctors agree that a [[balanced diet|balanced]] is the key to good health. It should include [[protein]] from fish, eggs or beans, [[carbohydrates|carbs]] for energy, and plenty of fruit and vegetables, which are [[rich in|richin]] vitamins and minerals and full of [[fibre]].</p>
+<p>The problem is that many of us [[consume]] too much [[processed food|processed]], such as crisps, biscuits and ready meals. These are often high in sugar, salt and [[saturated fat|satfat]] but contain few [[nutrients|nutrient]]. Eating too many [[calories|calorie]] and doing little exercise can lead to [[obesity]], while a very limited diet can cause a vitamin [[deficiency]].</p>
+<div class="tip">Tap any underlined word to see what it means.</div>` },
+{ h: "Word families", body: `
+<p>IELTS often tests the right <b>form</b> of a word. Learn each family together:</p>
+<table class="fam"><tr><th>Noun</th><th>Adjective</th><th>Verb</th></tr>
+<tr><td>[[nutrition]], [[nutrient]]</td><td>[[nutritious]]</td><td>nourish</td></tr>
+<tr><td>[[obesity]]</td><td>obese</td><td>–</td></tr>
+<tr><td>consumption</td><td>–</td><td>[[consume]]</td></tr>
+<tr><td>[[deficiency]]</td><td>deficient</td><td>–</td></tr>
+<tr><td>health</td><td>healthy</td><td>–</td></tr></table>
+<div class="ex">Spinach is very <b>nutritious</b>. (adjective)<br>Good <b>nutrition</b> helps children grow. (noun)<br>A <b>nutritionist</b> is an expert on diet. (person)</div>` },
+{ h: "Useful collocations", body: `
+<ul>
+<li>a <b>healthy / balanced / poor</b> diet</li>
+<li><b>go on</b> a diet · <b>be on</b> a diet</li>
+<li>a <b>high-fat / low-sugar / high-protein</b> diet</li>
+<li><b>[[cut down on|cutdown]]</b> sugar / salt / fast food</li>
+<li>a good <b>source of</b> protein / vitamins</li>
+<li><b>[[rich in|richin]]</b> iron · <b>high in</b> sugar · <b>low in</b> fat</li>
+<li>a large / small <b>[[portion]]</b></li>
+</ul>
+<div class="tip"><b>Watch out:</b> <i>diet</i> means everything you usually eat, not only eating less. <i>Rice is a big part of the Iranian <b>diet</b>.</i></div>` },
+{ h: "In the exam", body: `
+<p><b>Speaking Part 1:</b> "Do you think you have a healthy diet?"</p>
+<div class="ex">"Mostly, yes. I eat a lot of home-cooked food, so I don't <b>consume</b> much <b>processed food</b>. Rice and bread are a big part of my <b>diet</b>, so I get plenty of <b>carbohydrates</b>, but I'm trying to <b>cut down on</b> sugar, especially in tea."</div>
+<p><b>Writing Task 2</b> topics often include rising <b>obesity</b>, fast food and children, taxing sugary drinks, and teaching <b>nutrition</b> in schools.</p>
+<div class="tip">Don't say <s>lose my weight</s>. Say <b>lose weight</b> and <b>put on weight</b>.</div>` }
+],
+cards: [
+  { f: "balanced diet", b: "The right amounts of all kinds of food." },
+  { f: "nutrition · nutritious · nutrient", b: "noun: the food you need<br>adjective: good for you<br>noun: a substance in food" },
+  { f: "processed food", b: "Factory food, often high in sugar, salt and saturated fat." },
+  { f: "cut down on", b: "Eat or use less of something.<br><i>I'm cutting down on sugar.</i>" },
+  { f: "rich in · high in · low in", b: "<i>rich in</i> vitamins (good) · <i>high in</i> sugar · <i>low in</i> fat" }
+],
+review: [
+  { t: "mc", q: "Lentils are cheap and very ___.", o: ["nutrition", "nutritious", "nutrient"], a: 1, why: "An adjective is needed: nutritious." },
+  { t: "gap", q: "I'm trying to cut ___ on salt.", a: ["down"], why: "cut down on = use less of something." },
+  { t: "mc", q: "Which food is processed?", o: ["An apple", "A ready meal", "A boiled egg"], a: 1, why: "Ready meals are made in factories." },
+  { t: "mc", q: "Oranges are ___ vitamin C.", o: ["rich in", "rich of", "high of"], a: 0, why: "rich in + something good." },
+  { t: "gap", q: "Doctors are worried about rising levels of ___ (obese) among children.", a: ["obesity"], why: "A noun is needed: obesity." }
+],
+quiz: [
+  { instr: "Questions 1–4. Read the passage. Do the statements agree with it? Choose TRUE, FALSE or NOT GIVEN.",
+    passage: `<p>Many people believe that cutting out carbohydrates is the fastest way to lose weight. However, nutritionists warn that carbohydrates are the body's main source of energy, and whole grains also provide fibre, which helps digestion.</p><p>The real problem, experts say, is processed food. Products such as crisps, sweets and ready meals are often high in sugar, salt and saturated fat but low in nutrients. Portion size also matters: studies show that people eat more when food is served on larger plates. A balanced diet, therefore, is less about removing whole food groups and more about choosing nutritious options and eating sensible amounts.</p>`,
+    qs: [
+    { t: "tfng", q: "Nutritionists recommend removing all carbohydrates from the diet.", a: "False", why: "They warn that carbohydrates are the body's main source of energy." },
+    { t: "tfng", q: "Whole grains contain fibre.", a: "True", why: "\"whole grains also provide fibre\"" },
+    { t: "tfng", q: "Ready meals are more expensive than home-cooked food.", a: "Not Given", why: "The passage says nothing about price." },
+    { t: "tfng", q: "People tend to eat more when they use bigger plates.", a: "True", why: "\"people eat more when food is served on larger plates\"" }
+  ]},
+  { instr: "Questions 5–7. Complete the sentences. Write ONE WORD ONLY from the passage.", qs: [
+    { t: "gap", q: "Carbohydrates are the body's main source of ___.", a: ["energy"], why: "\"the body's main source of energy\"" },
+    { t: "gap", q: "Processed foods are often low in ___.", a: ["nutrients"], why: "\"low in nutrients\"" },
+    { t: "gap", q: "A balanced diet means choosing nutritious food and eating sensible ___.", a: ["amounts"], why: "\"eating sensible amounts\"" }
+  ]},
+  { instr: "Question 8. Choose the correct word.", qs: [
+    { t: "mc", q: "Sugar ___ has doubled in the last forty years.", o: ["consume", "consumption", "consumer"], a: 1, why: "A noun for the amount used: consumption." }
+  ]}
+]
+},
+
+/* ───────── Day 3 · Vocabulary Unit 3 (part 2) ───────── */
+{
+id: "w2d3", listen: [{"src": "IELTS Speaking for Success", "title": "Running (Part 1)", "url": "https://successwithielts.com/episodes/part1-running-14914"}], art: "fit", week: 2, day: 3, kind: "Vocabulary", book: "IELTS Vocabulary · Unit 3",
+title: "Keeping fit: exercise",
+sub: "Health, fitness and sport",
+words: {
+  workout: { pic: "🏋️", w: "work out", pos: "phrasal verb", en: "To do exercise to make your body stronger, often at a gym. Noun: a workout.", ex: "I work out three times a week.", fa: "ورزش کردن (معمولاً در باشگاه)" },
+  physical: { pic: "🚶", w: "physical activity", pos: "noun phrase", en: "Any movement of the body that uses energy, such as walking or cycling.", ex: "Adults need about 150 minutes of physical activity a week.", fa: "فعالیت بدنی" },
+  sedentary: { pic: "🛋️", w: "sedentary", pos: "adjective", en: "Involving a lot of sitting and very little movement.", ex: "Office workers often have a sedentary lifestyle.", fa: "کم‌تحرک" },
+  stamina: { pic: "🏃", w: "stamina", pos: "noun", en: "The physical strength to keep doing something for a long time.", ex: "Swimming builds up your stamina.", fa: "استقامت" },
+  cardio: { pic: "❤️", w: "cardiovascular", pos: "adjective", en: "Connected with the heart and blood vessels.", ex: "Running is good for cardiovascular health.", fa: "قلبی‌عروقی" },
+  strength: { pic: "💪", w: "strength", pos: "noun", en: "How strong your body or muscles are. Adjective: strong.", ex: "Lifting weights increases muscle strength.", fa: "قدرت بدنی" },
+  flexibility: { pic: "🧘", w: "flexibility", pos: "noun", en: "The ability to bend your body easily. Adjective: flexible.", ex: "Yoga improves flexibility.", fa: "انعطاف‌پذیری" },
+  injury: { pic: "🩹", w: "injury", pos: "noun", en: "Physical harm to the body, for example in an accident or sport. Verb: injure.", ex: "He missed the match because of a knee injury.", fa: "آسیب‌دیدگی" },
+  warmup: { pic: "🤸", w: "warm up", pos: "phrasal verb", en: "To do gentle exercise to prepare your body before sport.", ex: "Always warm up before you run.", fa: "گرم کردن بدن (قبل از ورزش)" },
+  recover: { pic: "🛌", w: "recover", pos: "verb", en: "To become healthy again after an illness or injury. Noun: recovery.", ex: "It took her six weeks to recover from the injury.", fa: "بهبود یافتن" },
+  fit: { pic: "🚴", w: "fit", pos: "adjective", en: "Healthy and strong, especially because of exercise. Noun: fitness.", ex: "She's very fit because she cycles to work.", fa: "سرحال و روی فرم (از نظر جسمانی)" },
+  takeup: { pic: "🎾", w: "take up", pos: "phrasal verb", en: "To start doing a new sport or hobby.", ex: "I took up tennis last year.", fa: "شروع کردن (یک ورزش یا سرگرمی)" },
+  inshape: { pic: "🏅", w: "get in shape", pos: "phrase", en: "To become fit and healthy through exercise.", ex: "I want to get in shape before summer.", fa: "به تناسب اندام رسیدن" },
+  wellbeing: { pic: "😊", w: "wellbeing", pos: "noun", en: "Feeling healthy, comfortable and happy, in body and mind.", ex: "Exercise is good for your mental wellbeing.", fa: "سلامت و آرامش جسمی و روانی" },
+  risk: { pic: "🛡️", w: "reduce the risk of", pos: "phrase", en: "To make something bad less likely to happen.", ex: "Regular exercise reduces the risk of heart disease.", fa: "خطر چیزی را کاهش دادن" },
+  cutdown: { pic: "✂️", w: "cut down on", pos: "phrasal verb", en: "To eat, drink or use less of something.", ex: "I've cut down on fast food.", fa: "کم کردن مصرف چیزی" }
+},
+sections: [
+{ h: "Moving more", body: `
+<p>Many jobs today are [[sedentary]]: we sit at a desk all day and then sit on the sofa in the evening. Health experts say that regular [[physical activity|physical]] is one of the best ways to stay healthy. It [[reduces the risk of|risk]] heart disease, builds [[strength]] and improves [[cardiovascular|cardio]] health.</p>
+<p>You don't need to [[work out|workout]] in a gym every day to [[get in shape|inshape]]. Walking, cycling and swimming all build [[stamina]], and yoga is excellent for [[flexibility]]. Exercise is good for the mind too: it improves sleep, mood and general [[wellbeing]].</p>` },
+{ h: "Phrasal verbs for fitness", body: `
+<div class="ex"><b>[[work out|workout]]</b>: I work out at the gym before work.<br><b>[[warm up|warmup]]</b>: Warm up for ten minutes before you play.<br><b>[[take up|takeup]]</b>: She took up running last spring.<br><b>give up</b>: He gave up football after a back [[injury]].<br><b>[[cut down on|cutdown]]</b>: I've cut down on fast food.</div>
+<div class="tip">After an injury you need time to <b>[[recover]]</b>. <i>A full recovery can take months.</i></div>` },
+{ h: "do, go or play?", body: `
+<ul>
+<li><b>play</b> + ball games and competitive games: play football, play tennis, play chess</li>
+<li><b>go</b> + -ing activities: go running, go swimming, go cycling, go hiking</li>
+<li><b>do</b> + other activities, and exercise in general: do yoga, do karate, do exercise</li>
+</ul>
+<p>More collocations: <i>take regular exercise · a [[sedentary]] lifestyle · build up [[stamina]] · improve [[flexibility]] · suffer an [[injury]] · keep [[fit]]</i></p>
+<div class="tip">Say <b>do exercise</b>, never <s>make exercise</s>. <i>Exercise</i> is uncountable for activity in general. <i>Exercises</i> means particular movements: <i>stretching exercises</i>.</div>` },
+{ h: "In the exam", body: `
+<p><b>Speaking Part 1:</b> "Do you do any sport?"</p>
+<div class="ex">"Not as much as I'd like. My job is quite <b>sedentary</b>, so I try to <b>go walking</b> in the evenings. I <b>took up</b> yoga a few months ago because I wanted to improve my <b>flexibility</b>, and it's really good for my <b>wellbeing</b> too."</div>
+<p><b>[[fit]]</b> or <b>healthy</b>? <i>Fit</i> is about strength and exercise. <i>Healthy</i> is about not being ill, and also about food: a <i>healthy diet</i>, not <s>a fit diet</s>.</p>` }
+],
+cards: [
+  { f: "sedentary", b: "Involving a lot of sitting.<br><i>a sedentary job / lifestyle</i>" },
+  { f: "play · go · do", b: "<b>play</b> football · <b>go</b> swimming · <b>do</b> yoga, do exercise" },
+  { f: "work out · warm up · take up", b: "exercise (at a gym) · prepare before sport · start a new sport" },
+  { f: "stamina · strength · flexibility", b: "keep going a long time · how strong you are · how easily you bend" },
+  { f: "fit or healthy?", b: "<b>fit</b> = strong from exercise<br><b>healthy</b> = not ill; a healthy <i>diet</i>" }
+],
+review: [
+  { t: "mc", q: "I ___ yoga twice a week.", o: ["play", "go", "do"], a: 2, why: "do + yoga." },
+  { t: "gap", q: "She took ___ running last year, and now she runs every day.", a: ["up"], why: "take up = start a new sport or hobby." },
+  { t: "mc", q: "A job where you sit all day is ___.", o: ["sedentary", "stamina", "flexible"], a: 0, why: "sedentary = involving a lot of sitting." },
+  { t: "mc", q: "Always ___ before you play football.", o: ["warm up", "work out", "give up"], a: 0, why: "warm up = prepare your body before sport." },
+  { t: "mc", q: "Which is correct?", o: ["I make exercise every day.", "I do exercise every day.", "I play exercise every day."], a: 1, why: "We say do exercise." }
+],
+quiz: [
+  { instr: "Questions 1–4. Match each phrasal verb with its meaning.", qs: [
+    { t: "match", items: [["work out", "B"], ["warm up", "D"], ["take up", "A"], ["give up", "C"]],
+      opts: { A: "start a new sport or hobby", B: "do exercise to get stronger", C: "stop doing something", D: "prepare your body before sport" } }
+  ]},
+  { instr: "Questions 5–8. Complete the notes from a talk on exercise. Write ONE WORD ONLY.", qs: [
+    { t: "gap", q: "Office workers often have a ___ lifestyle with very little movement.", a: ["sedentary"], why: "sedentary = involving a lot of sitting." },
+    { t: "gap", q: "Swimming and cycling help you build up ___, so you can exercise for longer.", a: ["stamina"], why: "stamina = the strength to keep going for a long time." },
+    { t: "gap", q: "Yoga is especially good for ___.", a: ["flexibility"], why: "Yoga improves how easily you bend." },
+    { t: "gap", q: "Regular exercise reduces the ___ of heart disease.", a: ["risk"], why: "reduce the risk of = make something less likely." }
+  ]},
+  { instr: "Questions 9–10. Choose the correct answer.", qs: [
+    { t: "mc", q: "He couldn't play for two months because of a knee ___.", o: ["injure", "injury", "injured"], a: 1, why: "A noun is needed: injury." },
+    { t: "mc", q: "Which sentence is natural?", o: ["She is very fit because she cycles everywhere.", "She eats a very fit diet.", "I go yoga on Mondays."], a: 0, why: "fit = strong from exercise. Say a healthy diet and do yoga." }
+  ]}
+]
+},
+
+/* ───────── Day 4 · Grammar Unit 3 (part 1) ───────── */
+{
+id: "w2d4", listen: [{"src": "IELTS Speaking for Success", "title": "Running (Part 1): listen again and note each present perfect", "url": "https://successwithielts.com/episodes/part1-running-14914"}], art: "time", week: 2, day: 4, kind: "Grammar", book: "Grammar for IELTS · Unit 3",
+title: "Present perfect",
+sub: "Experience, results, unfinished time and recent news",
+words: {
+  pp: { pic: "📝", w: "past participle", pos: "grammar term", en: "The third form of a verb (go – went – gone). Regular verbs end in -ed.", ex: "eat – ate – eaten", fa: "اسم مفعول (شکل سوم فعل)" },
+  experience: { pic: "🌍", w: "experience", pos: "noun", en: "Something that has happened to you in your life.", ex: "Living abroad was a great experience.", fa: "تجربه" },
+  result: { pic: "🎯", w: "result", pos: "noun", en: "Something that happens because of something else.", ex: "I've lost my keys. The result: I can't open the door.", fa: "نتیجه" }
+},
+sections: [
+{ h: "Form", body: `
+<p><b>have / has + [[past participle|pp]]</b></p>
+<div class="ex">I <b>have finished</b>. (I've finished.)<br>She <b>has visited</b> Istanbul twice.<br>They <b>haven't eaten</b> yet.<br><b>Have</b> you ever <b>tried</b> sushi?</div>
+<p>Regular participles end in -ed (worked, studied). Irregular ones must be learned: be → been, go → gone, see → seen, write → written, take → taken.</p>
+<div class="tip"><b>been</b> or <b>gone</b>? <i>She has <b>been</b> to Paris</i> = she went and came back. <i>She has <b>gone</b> to Paris</i> = she is there now.</div>` },
+{ h: "When to use it", body: `
+<p>The present perfect connects the <b>past and the present</b>. We don't say exactly when.</p>
+<ol>
+<li><b>Life [[experience]]</b>, when the time is not important: <i>I've been to Turkey three times. I've never seen snow.</i></li>
+<li><b>A past action with a present [[result]]</b>: <i>I've lost my phone. (I don't have it now.)</i></li>
+<li><b>Unfinished time up to now</b>, with <i>for</i> and <i>since</i>: <i>We've lived here since 2020. I've known her for ten years.</i></li>
+<li><b>Recent news</b>, with <i>just, already, yet</i>: <i>I've just finished. Have you done it yet? She's already left.</i></li>
+</ol>` },
+{ h: "Present perfect or past simple?", body: `
+<p>If you say or ask <b>when</b> (a finished time), use the past simple.</p>
+<div class="ex">I<b>'ve seen</b> that film. (some time in my life)<br>I <b>saw</b> it last week. (finished time)<br><br>She<b>'s worked</b> here since 2022. (she still works here)<br>She <b>worked</b> there from 2015 to 2020. (finished)</div>
+<p>Past simple words: <i>yesterday, ago, last…, in 2019, When…?</i><br>Present perfect words: <i>ever, never, just, already, yet, so far, since, for, recently</i></p>
+<div class="tip">✗ <s>I have seen him yesterday.</s> ✓ <i>I saw him yesterday.</i></div>` },
+{ h: "In the exam", body: `
+<p><b>Speaking Part 1</b> questions often begin <i>Have you ever…?</i> Answer with the present perfect, then add details in the past simple:</p>
+<div class="ex">"Have you ever been to a music festival?"<br>"Yes, I<b>'ve been</b> to a couple. The best one <b>was</b> in Tehran two years ago. We <b>stayed</b> until midnight."</div>
+<p><b>Writing Task 1 and 2:</b> use it for changes up to now. <i>Over the past decade, the number of online shoppers <b>has increased</b> dramatically.</i></p>` }
+],
+cards: [
+  { f: "Present perfect: form", b: "have / has + past participle<br><i>She has visited Istanbul twice.</i>" },
+  { f: "Four uses", b: "experience · present result · unfinished time (for / since) · recent news (just, already, yet)" },
+  { f: "been or gone?", b: "<b>been</b> = went and came back<br><b>gone</b> = is still there" },
+  { f: "Present perfect or past simple?", b: "Finished time (yesterday, ago, in 2019) → past simple<br><i>I saw it last week.</i>" },
+  { f: "ever · never · yet · already · just", b: "<i>Have you ever…? I've never… Not yet. I've already… I've just…</i>" }
+],
+review: [
+  { t: "mc", q: "I ___ that film last week.", o: ["have seen", "saw", "have saw"], a: 1, why: "last week = finished time → past simple." },
+  { t: "gap", q: "She ___ (live) here since 2020.", a: ["has lived", "'s lived", "has been living", "'s been living"], why: "since + unfinished time → present perfect." },
+  { t: "mc", q: "\"He has gone to Shiraz.\" Where is he now?", o: ["In Shiraz", "Back home", "We don't know"], a: 0, why: "gone = he is still there." },
+  { t: "mc", q: "Have you finished your homework ___?", o: ["already", "yet", "just"], a: 1, why: "yet goes at the end of questions and negatives." },
+  { t: "mc", q: "Which is correct?", o: ["I have visited Isfahan in 2019.", "I visited Isfahan in 2019.", "I have visit Isfahan in 2019."], a: 1, why: "in 2019 = finished time → past simple." }
+],
+quiz: [
+  { instr: "Questions 1–4. Complete each sentence with the present perfect or the past simple of the verb in brackets.", qs: [
+    { t: "gap", q: "I ___ (never / try) Japanese food.", a: ["have never tried", "'ve never tried"], why: "Life experience → present perfect." },
+    { t: "gap", q: "We ___ (move) to Karaj three years ago.", a: ["moved"], why: "ago → past simple." },
+    { t: "gap", q: "She ___ (work) at the hospital since 2021.", a: ["has worked", "'s worked", "has been working", "'s been working"], why: "since → present perfect." },
+    { t: "gap", q: "Oh no! I ___ (lose) my keys.", a: ["have lost", "'ve lost"], why: "A past action with a result now." }
+  ]},
+  { instr: "Questions 5–8. Choose the correct answer.", qs: [
+    { t: "mc", q: "When ___ you start learning English?", o: ["have", "did", "has"], a: 1, why: "Questions with When ask about a finished time → past simple." },
+    { t: "mc", q: "He isn't here. He's ___ to the bank.", o: ["been", "gone", "went"], a: 1, why: "gone = he is there now." },
+    { t: "mc", q: "Writing Task 1: \"Since 2010, the price of houses ___ by 40%.\"", o: ["rose", "has risen", "is rising"], a: 1, why: "since 2010 up to now → present perfect." },
+    { t: "mc", q: "\"Have you ever been to Mashhad?\" Which is the best answer?", o: ["Yes, I've been there twice. I last went in 2023.", "Yes, I've been there in 2023.", "Yes, I went there ever."], a: 0, why: "Present perfect for the experience, past simple for the date." }
+  ]}
+]
+},
+
+/* ───────── Day 5 · Grammar Unit 3 (part 2) ───────── */
+{
+id: "w2d5", listen: [{"src": "BBC 6 Minute English", "title": "Too fixed on protein?", "url": "https://www.bbc.co.uk/learningenglish/features/6-minute-english_2025/ep-251016"}], art: "time", week: 2, day: 5, kind: "Grammar", book: "Grammar for IELTS · Unit 3",
+title: "Present perfect continuous",
+sub: "How long, for and since, simple or continuous",
+words: {
+  duration: { pic: "⏳", w: "duration", pos: "noun", en: "How long something lasts.", ex: "The present perfect continuous focuses on duration.", fa: "مدت زمان" },
+  stateverb: { pic: "🧠", w: "state verb", pos: "grammar term", en: "A verb for a state, feeling, opinion or ownership (know, like, have = own, believe), not an action. It is not normally used in continuous tenses.", ex: "I've known her for years. (not: I've been knowing)", fa: "فعل حالتی؛ فعلی که حالت، احساس یا مالکیت را نشان می‌دهد و معمولاً به شکل استمراری به کار نمی‌رود" }
+},
+sections: [
+{ h: "Form and use", body: `
+<p><b>have / has been + -ing</b></p>
+<div class="ex">I<b>'ve been studying</b> English for two years.<br>It<b>'s been raining</b> all day.<br>How long <b>have</b> you <b>been waiting</b>?</div>
+<p>Use it for an activity that started in the past and is <b>still continuing</b>, when we want to stress the [[duration]] (how long):</p>
+<div class="ex">She<b>'s been working</b> here since March.</div>
+<p>Also use it for a <b>recent activity</b> with a result you can see now:</p>
+<div class="ex">You look tired. <b>Have</b> you <b>been running</b>?<br>The ground is wet. It<b>'s been raining</b>.</div>` },
+{ h: "for or since?", body: `
+<p><b>for</b> + a period of time: <i>for two hours, for ten years, for a long time</i><br><b>since</b> + the starting point: <i>since 9 o'clock, since 2019, since I was a child</i></p>
+<div class="ex">I've been learning the guitar <b>for</b> five years.<br>I've been learning the guitar <b>since</b> 2021.</div>
+<div class="tip">Ask with <b>How long…?</b> <i>How long have you been living in Tabriz?</i></div>` },
+{ h: "Simple or continuous?", body: `
+<table class="fam"><tr><th>Present perfect simple</th><th>Present perfect continuous</th></tr>
+<tr><td>The result: how many, how much<br><i>I've read three chapters.</i></td><td>The activity: how long<br><i>I've been reading all morning.</i></td></tr>
+<tr><td>Finished<br><i>I've painted the room. (it's done)</i></td><td>Maybe not finished<br><i>I've been painting the room. (paint on my clothes)</i></td></tr></table>
+<p>[[State verbs|stateverb]] (know, like, have = own, believe, understand) use the <b>simple</b> form even when you talk about how long:</p>
+<div class="ex">I<b>'ve known</b> her for years. (not <s>I've been knowing</s>)<br>We<b>'ve had</b> this car since 2018.</div>
+<p>With <i>live, work</i> and <i>study</i>, both forms are usually fine: <i>I've lived / I've been living here for a year.</i></p>` },
+{ h: "In the exam", body: `
+<p><b>Speaking Part 1:</b> examiners often ask how long.</p>
+<div class="ex">"How long have you been learning English?"<br>"I<b>'ve been learning</b> it since high school, but I<b>'ve been studying</b> for IELTS seriously for about two months. So far I<b>'ve finished</b> three units of my grammar book."</div>
+<div class="tip">Answer <i>How long…?</i> with <b>for</b> or <b>since</b>, never <s>from two years</s> or <s>since two years</s>.</div>` }
+],
+cards: [
+  { f: "Present perfect continuous", b: "have / has been + -ing<br><i>I've been studying for two hours.</i>" },
+  { f: "for or since?", b: "<b>for</b> + a period (for ten years)<br><b>since</b> + a starting point (since 2019)" },
+  { f: "Simple or continuous?", b: "Simple = the result, how many<br>Continuous = the activity, how long" },
+  { f: "State verbs", b: "know, like, own, believe → simple only<br><i>I've known her for years.</i>" },
+  { f: "Recent activity, visible result", b: "<i>You're out of breath. Have you been running?</i>" }
+],
+review: [
+  { t: "mc", q: "I've been learning English ___ 2022.", o: ["for", "since", "from"], a: 1, why: "since + a starting point." },
+  { t: "mc", q: "I've ___ her for ten years.", o: ["known", "been knowing", "knew"], a: 0, why: "know is a state verb → simple form." },
+  { t: "gap", q: "How long ___ you been waiting?", a: ["have"], why: "How long have you been + -ing?" },
+  { t: "mc", q: "I've ___ three emails this morning.", o: ["written", "been writing"], a: 0, why: "A number (three) = the result → simple." },
+  { t: "mc", q: "You look hot. Have you ___?", o: ["run", "been running"], a: 1, why: "A recent activity with a visible result → continuous." }
+],
+quiz: [
+  { instr: "Questions 1–4. Write for or since.", qs: [
+    { t: "gap", q: "We've been friends ___ we were at school.", a: ["since"], why: "since + a starting point." },
+    { t: "gap", q: "It's been raining ___ three days.", a: ["for"], why: "for + a period of time." },
+    { t: "gap", q: "He has worked here ___ last summer.", a: ["since"], why: "last summer is a starting point." },
+    { t: "gap", q: "I haven't seen my cousin ___ ages.", a: ["for"], why: "ages is a period of time." }
+  ]},
+  { instr: "Questions 5–8. Choose the correct answer.", qs: [
+    { t: "mc", q: "I ___ all afternoon, and I'm only on page 20.", o: ["have read", "have been reading"], a: 1, why: "The focus is the activity and how long → continuous." },
+    { t: "mc", q: "She ___ two books this month.", o: ["has written", "has been writing"], a: 0, why: "A number of finished things → simple." },
+    { t: "mc", q: "How long ___ this flat?", o: ["have you been having", "have you had", "are you having"], a: 1, why: "have (= own) is a state verb → simple." },
+    { t: "mc", q: "\"How long have you been studying for IELTS?\" Which answer is correct?", o: ["Since two months.", "For two months.", "From two months."], a: 1, why: "for + a period of time." }
+  ]}
+]
+},
+
+/* ───────── Day 6 · Vocabulary Unit 4 (part 1) ───────── */
+{
+id: "w2d6", listen: [{"src": "IELTS Speaking for Success", "title": "Staying at home (Part 1)", "url": "https://successwithielts.com/episodes/part1-staying-at-home-91183"}], art: "city", week: 2, day: 6, kind: "Vocabulary", book: "IELTS Vocabulary · Unit 4",
+title: "Lifestyles: ways of living",
+sub: "City and country life, work and routine",
+words: {
+  lifestyle: { pic: "🏡", w: "lifestyle", pos: "noun", en: "The way a person lives: their work, habits, free time and what they spend money on.", ex: "Moving to the countryside changed our lifestyle completely.", fa: "سبک زندگی" },
+  sol: { pic: "💰", w: "standard of living", pos: "noun phrase", en: "How much money and material comfort people have (income, housing, goods).", ex: "The standard of living has risen in many countries.", fa: "سطح رفاه؛ سطح زندگی" },
+  qol: { pic: "🌈", w: "quality of life", pos: "noun phrase", en: "How good and satisfying your life is: health, free time, relationships, environment.", ex: "Cycling to work has improved my quality of life.", fa: "کیفیت زندگی" },
+  col: { pic: "🧾", w: "cost of living", pos: "noun phrase", en: "The amount of money you need for basic things like food, rent and transport.", ex: "The cost of living in London is very high.", fa: "هزینه‌های زندگی" },
+  urban: { pic: "🏙️", w: "urban", pos: "adjective", en: "Connected with towns and cities.", ex: "More than half the world lives in urban areas.", fa: "شهری" },
+  rural: { pic: "🐄", w: "rural", pos: "adjective", en: "Connected with the countryside.", ex: "Many young people leave rural areas to find work.", fa: "روستایی" },
+  commute: { pic: "🚆", w: "commute", pos: "verb / noun", en: "To travel regularly between home and work; the journey itself.", ex: "I have a long commute: an hour each way.", fa: "رفت‌وآمد روزانه بین خانه و محل کار" },
+  wlb: { pic: "⚖️", w: "work-life balance", pos: "noun phrase", en: "The balance between time spent working and time for family, rest and hobbies.", ex: "A four-day week could give people a better work-life balance.", fa: "تعادل بین کار و زندگی" },
+  hectic: { pic: "🌪️", w: "hectic", pos: "adjective", en: "Very busy, with a lot of things happening quickly.", ex: "December is always hectic at work.", fa: "پرمشغله و شلوغ" },
+  pace: { pic: "🐢", w: "pace of life", pos: "noun phrase", en: "How fast or slowly things happen in your daily life.", ex: "I prefer the slower pace of life in a village.", fa: "ریتم زندگی" },
+  settle: { pic: "🏠", w: "settle down", pos: "phrasal verb", en: "To start living a quieter life in one place, often with a partner or family.", ex: "They travelled for years before they settled down.", fa: "ساکن شدن و یک زندگی آرام را شروع کردن" },
+  routine: { pic: "📅", w: "routine", pos: "noun", en: "The usual things you do every day, in the same order.", ex: "My morning routine starts with a cup of tea.", fa: "روال روزمره" },
+  priority: { pic: "⭐", w: "priority", pos: "noun", en: "Something that is more important than other things. Verb: prioritise.", ex: "Family is my top priority.", fa: "اولویت" },
+  affluent: { pic: "💎", w: "affluent", pos: "adjective", en: "(formal) Rich, with a high standard of living.", ex: "They live in an affluent neighbourhood.", fa: "مرفه؛ ثروتمند" },
+  earn: { pic: "💼", w: "earn a living", pos: "phrase", en: "To get the money you need to live by working.", ex: "She earns a living as a translator.", fa: "امرار معاش کردن" },
+  sedentary: { pic: "🛋️", w: "sedentary", pos: "adjective", en: "Involving a lot of sitting and very little movement.", ex: "A sedentary lifestyle is bad for your health.", fa: "کم‌تحرک" }
+},
+sections: [
+{ h: "City or countryside?", body: `
+<p>More and more people now live in [[urban]] areas. Cities offer jobs, good hospitals and entertainment, and wages are usually higher, so the [[standard of living|sol]] can be better. But the [[cost of living|col]] is also high, and many people have a long [[commute]] every day. City life can be [[hectic]], and it is often hard to find a good [[work-life balance|wlb]].</p>
+<p>In [[rural]] areas, the [[pace of life|pace]] is slower, the air is cleaner and people often know their neighbours. For many families this means a better [[quality of life|qol]], even if they are less [[affluent]]. When people [[settle down|settle]] and have children, their [[priorities|priority]] often change, and a quiet [[routine]] becomes more attractive than nightlife.</p>` },
+{ h: "Easily confused", body: `
+<ul>
+<li><b>[[standard of living|sol]]</b> = money and material comfort. <b>[[quality of life|qol]]</b> = how good life feels (health, time, environment). A rich person can have a high standard of living but a poor quality of life.</li>
+<li><b>life</b> (your existence) · <b>[[lifestyle]]</b> (the way you live) · <b>living</b> (money from work): <i>She <b>[[earns a living|earn]]</b> as a teacher.</i></li>
+<li><b>[[commute]]</b> is a verb and a noun: <i>I commute by train. My commute takes an hour.</i></li>
+</ul>` },
+{ h: "Useful collocations", body: `
+<ul>
+<li>lead a <b>busy / healthy / quiet</b> life</li>
+<li>a <b>healthy / active / [[sedentary]]</b> lifestyle</li>
+<li>the cost of living <b>is rising / is high</b></li>
+<li><b>improve</b> people's quality of life</li>
+<li>a <b>high / low</b> standard of living</li>
+<li>a <b>long / short / daily</b> commute</li>
+<li>a <b>fast / slow</b> pace of life</li>
+<li>my <b>top</b> priority · a <b>daily</b> routine</li>
+</ul>` },
+{ h: "In the exam", body: `
+<p><b>Speaking Part 3:</b> "Is life better in the city or in the countryside?"</p>
+<div class="ex">"It depends on your <b>priorities</b>. Cities usually offer a higher <b>standard of living</b>, because there are more jobs. However, the <b>cost of living</b> is high and the <b>pace of life</b> can be <b>hectic</b>. In <b>rural</b> areas people may earn less, but many of them enjoy a better <b>quality of life</b>, with less stress and a shorter <b>commute</b>."</div>
+<div class="tip">Linking words like <b>However</b>, <b>because</b> and <b>It depends on</b> help your Fluency and Coherence score.</div>` }
+],
+cards: [
+  { f: "standard of living or quality of life?", b: "money and comfort · how good life feels" },
+  { f: "cost of living", b: "Money needed for food, rent and transport.<br><i>The cost of living is rising.</i>" },
+  { f: "urban · rural", b: "city · countryside" },
+  { f: "commute", b: "Travel between home and work (verb and noun).<br><i>a long daily commute</i>" },
+  { f: "hectic · pace of life · work-life balance", b: "very busy · how fast life moves · the balance of work and free time" }
+],
+review: [
+  { t: "mc", q: "Life in big cities can be very ___.", o: ["hectic", "rural", "affluent"], a: 0, why: "hectic = very busy." },
+  { t: "mc", q: "Money, housing and comfort make up your ___.", o: ["quality of life", "standard of living", "pace of life"], a: 1, why: "standard of living = material comfort." },
+  { t: "gap", q: "My daily ___ to work takes an hour by bus.", a: ["commute"], why: "commute = the journey between home and work." },
+  { t: "mc", q: "The opposite of urban is ___.", o: ["rural", "suburban", "affluent"], a: 0, why: "rural = connected with the countryside." },
+  { t: "mc", q: "She earns a ___ as a translator.", o: ["life", "living", "lifestyle"], a: 1, why: "earn a living = get money by working." }
+],
+quiz: [
+  { instr: "Questions 1–4. Read the passage. Do the statements agree with it? Choose TRUE, FALSE or NOT GIVEN.",
+    passage: `<p>A recent survey asked 2,000 adults whether they would rather live in a city or in the countryside. Although 60% currently live in cities, almost half said they would move to a rural area if they could.</p><p>The main reason was quality of life. City dwellers complained about the cost of living, especially rent, and about long commutes: the average city worker in the survey spent 80 minutes a day travelling. Many also said the pace of life was too fast. Younger people, on the other hand, were much more positive about urban life. For them, a city offered better jobs and a social life, and these were their top priorities. Most of those who wanted to move said they would only do so after they had settled down and started a family.</p>`,
+    qs: [
+    { t: "tfng", q: "Most of the people in the survey live in cities.", a: "True", why: "60% currently live in cities." },
+    { t: "tfng", q: "Rent was one of the main complaints of city dwellers.", a: "True", why: "\"the cost of living, especially rent\"" },
+    { t: "tfng", q: "Older people were more positive about city life than younger people.", a: "False", why: "Younger people were much more positive about urban life." },
+    { t: "tfng", q: "People in rural areas earn less than people in cities.", a: "Not Given", why: "The passage says nothing about rural incomes." }
+  ]},
+  { instr: "Questions 5–7. Complete the sentences. Write ONE WORD ONLY from the passage.", qs: [
+    { t: "gap", q: "The average city worker spent 80 minutes a day ___.", a: ["travelling", "traveling"], why: "\"spent 80 minutes a day travelling\"" },
+    { t: "gap", q: "Many city dwellers felt that the ___ of life was too fast.", a: ["pace"], why: "\"the pace of life was too fast\"" },
+    { t: "gap", q: "Young people said jobs and a social life were their top ___.", a: ["priorities"], why: "\"these were their top priorities\"" }
+  ]},
+  { instr: "Question 8. Choose the correct word.", qs: [
+    { t: "mc", q: "I prefer the countryside. City life is too ___ for me.", o: ["hectic", "affluent", "rural"], a: 0, why: "hectic = very busy." }
+  ]}
+]
+},
+
+/* ───────── Day 7 · Vocabulary Unit 4 (part 2) ───────── */
+{
+id: "w2d7", listen: [{"src": "IELTS Speaking for Success", "title": "Libraries (Part 1)", "url": "https://successwithielts.com/episodes/part1-libraries-35718"}], art: "leisure", week: 2, day: 7, kind: "Vocabulary", book: "IELTS Vocabulary · Unit 4",
+title: "Lifestyles: leisure",
+sub: "Free time, hobbies and relaxing",
+words: {
+  leisure: { pic: "🏖️", w: "leisure", pos: "noun", en: "(formal) Time when you are not working and can relax. Also used before nouns: leisure activities.", ex: "People today have less leisure time than they expected.", fa: "اوقات فراغت" },
+  pastime: { pic: "🎨", w: "pastime", pos: "noun", en: "Something you do regularly for pleasure.", ex: "Reading is my favourite pastime.", fa: "سرگرمی" },
+  unwind: { pic: "🛀", w: "unwind", pos: "verb", en: "To relax after work or stress.", ex: "I listen to music to unwind after work.", fa: "آرام شدن؛ رفع خستگی کردن" },
+  recharge: { pic: "🔋", w: "recharge your batteries", pos: "idiom", en: "To rest so that you have energy again.", ex: "A weekend in the mountains helps me recharge my batteries.", fa: "تجدید قوا کردن" },
+  socialise: { pic: "☕", w: "socialise", pos: "verb", en: "To spend time with other people for fun. US spelling: socialize.", ex: "I don't socialise much during the week.", fa: "معاشرت کردن" },
+  pursue: { pic: "🧭", w: "pursue", pos: "verb", en: "(formal) To spend time doing an activity or following an interest.", ex: "Retirement gave him time to pursue his interest in painting.", fa: "دنبال کردن (علاقه یا هدف)" },
+  participate: { pic: "🙋", w: "participate in", pos: "verb", en: "(formal) To take part in an activity. Noun: participation.", ex: "Thousands of people participate in the city marathon.", fa: "شرکت کردن در" },
+  spectator: { pic: "👀", w: "spectator", pos: "noun", en: "A person who watches an event, especially sport.", ex: "The stadium holds 80,000 spectators.", fa: "تماشاگر" },
+  keen: { pic: "😍", w: "be keen on", pos: "phrase", en: "To like something a lot. Followed by a noun or -ing.", ex: "She's keen on hiking.", fa: "علاقه زیادی داشتن به" },
+  into: { pic: "📸", w: "be into", pos: "phrase (informal)", en: "To be very interested in something.", ex: "I'm really into photography at the moment.", fa: "خیلی به چیزی علاقه داشتن (محاوره‌ای)" },
+  outdoor: { pic: "⛰️", w: "outdoor", pos: "adjective", en: "Happening outside, not in a building. Opposite: indoor.", ex: "Hiking is my favourite outdoor activity.", fa: "در فضای باز" },
+  getaway: { pic: "🏝️", w: "get away from it all", pos: "idiom", en: "To go somewhere quiet to escape from work and stress.", ex: "We went to the north to get away from it all.", fa: "از همه‌چیز دور شدن (برای استراحت)" },
+  takebreak: { pic: "⏸️", w: "take a break", pos: "phrase", en: "To stop working or studying for a short time to rest.", ex: "Let's take a ten-minute break.", fa: "کمی استراحت کردن" },
+  entertainment: { pic: "🎬", w: "entertainment", pos: "noun", en: "Films, music, shows and other things that people enjoy.", ex: "The city offers plenty of entertainment.", fa: "سرگرمی و تفریح" }
+},
+sections: [
+{ h: "Free time", body: `
+<p>How do people spend their [[leisure]] time? Surveys show that watching TV and using social media are still the most common [[pastimes|pastime]], but many people say they would like to spend more time on [[outdoor]] activities such as hiking and cycling.</p>
+<p>After a long week, everyone needs to [[unwind]]. Some people [[socialise]] with friends at a café; others prefer a quiet evening with a book. At weekends many people try to [[get away from it all|getaway]] and [[recharge their batteries|recharge]] in nature. Others [[pursue]] a creative interest, like painting or music, or [[participate in|participate]] a sport instead of being a [[spectator]]. Even on busy days, it helps to [[take a break|takebreak]] and enjoy some [[entertainment]].</p>` },
+{ h: "Talking about likes", body: `
+<p>Instead of repeating <i>I like</i>, vary your language:</p>
+<div class="ex">I<b>'m keen on</b> cooking. (neutral)<br>I<b>'m really into</b> photography. (informal)<br>I'm <b>passionate about</b> music. (strong)<br>I <b>enjoy</b> / I <b>love</b> reading.<br>I <b>can't stand</b> shopping. (strong dislike)</div>
+<div class="tip">After <b>[[keen on|keen]]</b>, <b>[[into]]</b>, <b>enjoy</b> and <b>can't stand</b>, use a noun or <b>-ing</b>: <i>I'm keen on swimming</i>, not <s>keen on swim</s>.</div>` },
+{ h: "Formal or informal?", body: `
+<table class="fam"><tr><th>More formal (writing)</th><th>Less formal (speaking)</th></tr>
+<tr><td>[[leisure]] time</td><td>free time</td></tr>
+<tr><td>[[participate in|participate]]</td><td>take part in</td></tr>
+<tr><td>[[pursue]] an interest</td><td>do a hobby</td></tr>
+<tr><td>[[socialise]]</td><td>hang out with friends</td></tr>
+<tr><td>relax</td><td>[[unwind]], chill out</td></tr></table>
+<div class="tip">Use <b>spend + time + -ing</b>: <i>I spend my free time <b>reading</b>.</i> Not <s>I spend my free time to read</s>.</div>` },
+{ h: "In the exam", body: `
+<p><b>Speaking Part 1:</b> "What do you like to do in your free time?"</p>
+<div class="ex">"I<b>'m really into</b> cooking at the moment. After work I find it helps me <b>unwind</b>. At weekends I like to <b>get away from it all</b> and go hiking with friends, because being outdoors helps me <b>recharge my batteries</b>."</div>
+<p><b>Writing Task 2</b> topics: Do people have less <b>[[leisure]]</b> time than in the past? Should governments spend money on sports facilities? Is it better to <b>[[participate|participate]]</b> in sport or to watch it?</p>` }
+],
+cards: [
+  { f: "pastime", b: "Something you do regularly for pleasure.<br><i>Reading is my favourite pastime.</i>" },
+  { f: "unwind · recharge your batteries", b: "relax after stress · rest to get your energy back" },
+  { f: "keen on / into + -ing", b: "<i>I'm keen on hiking. I'm really into photography.</i>" },
+  { f: "formal ↔ informal", b: "leisure ↔ free time<br>participate ↔ take part<br>socialise ↔ hang out" },
+  { f: "spend time + -ing", b: "<i>I spend my weekends cycling.</i>" }
+],
+review: [
+  { t: "mc", q: "I listen to music to ___ after work.", o: ["unwind", "pursue", "participate"], a: 0, why: "unwind = relax." },
+  { t: "mc", q: "I'm really keen on ___.", o: ["swim", "swimming", "to swim"], a: 1, why: "keen on + -ing." },
+  { t: "gap", q: "Thousands of ___ watched the final in the stadium.", a: ["spectators"], why: "spectators = people who watch an event." },
+  { t: "mc", q: "The formal word for \"free time\" is ___.", o: ["leisure time", "pastime", "break"], a: 0, why: "leisure is more formal." },
+  { t: "mc", q: "Which is correct?", o: ["I spend my weekends to cycle.", "I spend my weekends cycling.", "I spend my weekends for cycling."], a: 1, why: "spend time + -ing." }
+],
+quiz: [
+  { instr: "Questions 1–4. Match each informal phrase with a more formal word.", qs: [
+    { t: "match", items: [["take part in", "C"], ["free time", "A"], ["hang out with friends", "D"], ["do a hobby", "B"]],
+      opts: { A: "leisure", B: "pursue an interest", C: "participate in", D: "socialise" } }
+  ]},
+  { instr: "Questions 5–7. Complete the sentences. Write ONE WORD ONLY.", qs: [
+    { t: "gap", q: "Reading is my favourite ___; I read every evening.", a: ["pastime", "hobby"], why: "pastime = something you do regularly for pleasure." },
+    { t: "gap", q: "A weekend in the mountains helps me recharge my ___.", a: ["batteries"], why: "recharge your batteries = get your energy back." },
+    { t: "gap", q: "Hiking and cycling are popular ___ activities.", a: ["outdoor"], why: "outdoor = happening outside." }
+  ]},
+  { instr: "Question 8. Choose the correct answer.", qs: [
+    { t: "mc", q: "\"What do you do in your free time?\" Which answer uses the most varied language?", o: ["I like reading. I like cooking. I like films.", "I'm really into cooking, and I also enjoy reading when I want to unwind.", "I am liking cooking and reading."], a: 1, why: "It varies the language (be into, enjoy) and uses topic vocabulary (unwind)." }
+  ]}
+]
+},
+
+/* ───────── Day 8 · Week review ───────── */
+{
+id: "w2d8", listen: [{"src": "IELTS Speaking for Success", "title": "Listen again to the hardest episode of the week", "url": ""}], art: "trophy", week: 2, day: 8, kind: "Review", book: "Week 2 · mixed practice",
+title: "Week 2 review",
+sub: "Past tenses, present perfect, health and lifestyle",
+words: {},
+sections: [
+{ h: "Grammar recap", body: `
+<table class="fam"><tr><th>Tense</th><th>Use</th><th>Example</th></tr>
+<tr><td>Past simple</td><td>finished time</td><td><i>I moved in 2015.</i></td></tr>
+<tr><td>Past continuous</td><td>in progress, background</td><td><i>I was cooking when…</i></td></tr>
+<tr><td>used to / would</td><td>past habits (used to also for states)</td><td><i>I used to live by the sea.</i></td></tr>
+<tr><td>Present perfect</td><td>experience, result, up to now</td><td><i>I've been to Turkey twice.</i></td></tr>
+<tr><td>Present perfect continuous</td><td>how long, still going</td><td><i>I've been studying for an hour.</i></td></tr></table>
+<div class="tip">Finished time word (yesterday, ago, in 2019)? → past simple. for / since / ever / yet? → present perfect.</div>` },
+{ h: "Vocabulary recap", body: `
+<p><b>Diet:</b> [[balanced diet|balanced]] · [[nutritious]] · [[processed food|processed]] · [[cut down on|cutdown]] · [[rich in|richin]] · [[obesity]]</p>
+<p><b>Exercise:</b> [[sedentary]] · [[stamina]] · [[flexibility]] · [[work out|workout]] · [[take up|takeup]] · [[injury]]</p>
+<p><b>Lifestyle:</b> [[standard of living|sol]] · [[quality of life|qol]] · [[cost of living|col]] · [[commute]] · [[hectic]] · [[rural]]</p>
+<p><b>Leisure:</b> [[leisure]] · [[pastime]] · [[unwind]] · [[keen on|keen]] · [[socialise]] · [[spectator]]</p>
+<div class="tip">Tap any word you're not sure about before you start the test.</div>` },
+{ h: "Before the test", body: `
+<ul>
+<li>Read each instruction carefully. <b>ONE WORD ONLY</b> means one word: two words is marked wrong in IELTS.</li>
+<li>Spelling counts in IELTS, so check every word you write.</li>
+<li>For verb questions, look for time words first: <i>since, ago, while, last year</i>.</li>
+</ul>` }
+],
+cards: [],
+review: [],
+quiz: [
+  { instr: "Questions 1–5. Complete each sentence with the correct form of the verb in brackets.", qs: [
+    { t: "gap", q: "I ___ (live) in this flat since 2019.", a: ["have lived", "'ve lived", "have been living", "'ve been living"], why: "since → present perfect (simple or continuous)." },
+    { t: "gap", q: "While we ___ (walk) home, it started to snow.", a: ["were walking"], why: "while + the long action → past continuous." },
+    { t: "gap", q: "She ___ (finish) her degree two years ago.", a: ["finished"], why: "ago → past simple." },
+    { t: "gap", q: "When I was a child, I ___ (not like) spinach.", a: ["didn't like", "did not like", "didn't use to like", "did not use to like"], why: "A past state that is no longer true: didn't like or didn't use to like." },
+    { t: "gap", q: "You're all wet! ___ you been swimming?", a: ["have"], why: "Present perfect continuous question: Have you been + -ing?" }
+  ]},
+  { instr: "Questions 6–10. Choose the correct word.", qs: [
+    { t: "mc", q: "Office work is often ___, so try to walk at lunchtime.", o: ["sedentary", "hectic", "rural"], a: 0, why: "sedentary = involving a lot of sitting." },
+    { t: "mc", q: "Fish is a good source of ___.", o: ["protein", "fibre", "calories"], a: 0, why: "Fish is rich in protein." },
+    { t: "mc", q: "Many people move to the countryside for a better ___ of life.", o: ["quality", "standard", "cost"], a: 0, why: "quality of life = how good life feels." },
+    { t: "mc", q: "She ___ up tennis last year.", o: ["took", "did", "made"], a: 0, why: "take up = start a new sport." },
+    { t: "mc", q: "I'm really keen on ___.", o: ["hike", "hiking", "to hike"], a: 1, why: "keen on + -ing." }
+  ]}
+]
+}
+
+];
+
+</script>
+<script>
+{
+const KEY='ieltsDaily.v1';
+const L=window.LESSONS||[];
+const app=document.getElementById('app'),sheet=document.getElementById('sheet');
+const ALLW={};L.forEach(l=>Object.assign(ALLW,l.words||{}));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s??'').toLowerCase().replace(/[’‘`]/g,"'").replace(/\s+/g,' ').trim().replace(/[.!?,;]+$/,'');
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ymd(new Date());
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||typeof S!=='object'||!S.p||typeof S.i!=='number')S={i:0,p:{}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const first=i=>i>0&&L[i-1].cards.length?'review':'learn';
+const fresh=i=>({phase:first(i),rs:'cards',ra:{},rchk:false,sec:0,qa:{},chk:false});
+const ps=i=>{const id=L[i].id;if(!S.p[id])S.p[id]=fresh(i);return S.p[id]};
+let V={v:'home',i:0,pr:false},T=null,CW={},M=null,suppress=false;
+const st=()=>V.pr?T:ps(V.i);
+const secs=l=>[...l.sections,...(l.kind==='Vocabulary'?[{h:'Word list',wl:true}]:[]),...(l.listen&&l.listen.length?[{h:'Listen',ls:true}]:[])];
+const rich=h=>String(h).replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,(m,t,k)=>{k=(k||t).trim();return CW[k]?`<button class="w" data-act="word" data-k="${esc(k)}">${t}</button>`:t});
+
+/* ---------- illustrations ---------- */
+const ART={
+time:`<svg viewBox="0 0 220 150" aria-hidden="true"><circle cx="110" cy="66" r="56" fill="#fff"/><circle cx="110" cy="66" r="47" fill="none" stroke="#ffc83d" stroke-width="7"/><g fill="#1d2a55"><rect x="107" y="24" width="6" height="11" rx="3"/><rect x="107" y="97" width="6" height="11" rx="3"/><rect x="68" y="63" width="11" height="6" rx="3"/><rect x="141" y="63" width="11" height="6" rx="3"/></g><line x1="110" y1="66" x2="132" y2="78" stroke="#1d2a55" stroke-width="6" stroke-linecap="round"/><line class="spin" x1="110" y1="66" x2="110" y2="32" stroke="#ff5a36" stroke-width="5" stroke-linecap="round"/><circle cx="110" cy="66" r="7" fill="#ff5a36"/><path d="M18 138H198" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/><circle cx="44" cy="138" r="8" fill="#ffc83d"/><circle cx="110" cy="138" r="9" fill="#ff5a36"/><circle cx="176" cy="138" r="8" fill="#7fe0c9"/></svg>`,
+diet:`<svg viewBox="0 0 220 150" aria-hidden="true"><ellipse cx="110" cy="92" rx="88" ry="44" fill="#fff"/><ellipse cx="110" cy="88" rx="64" ry="30" fill="#f2f4fb"/><g class="float"><circle cx="86" cy="70" r="22" fill="#ff5a36"/><path d="M86 49c2-10 10-14 16-12-2 8-8 12-16 12z" fill="#3ccf87"/><rect x="84" y="42" width="4" height="10" rx="2" fill="#6b3b1f"/></g><g><path d="M120 96l38-34 6 6-34 38z" fill="#ff9a2e"/><path d="M158 62l8-14 4 4-6 12z" fill="#3ccf87"/></g><g><circle cx="120" cy="66" r="12" fill="#2fb36b"/><circle cx="132" cy="58" r="12" fill="#3ccf87"/><circle cx="144" cy="68" r="11" fill="#2fb36b"/><rect x="128" y="70" width="8" height="20" rx="4" fill="#8bd9a8"/></g><rect x="22" y="30" width="7" height="86" rx="3.5" fill="#fff" opacity=".8"/><rect x="192" y="30" width="7" height="86" rx="3.5" fill="#fff" opacity=".8"/></svg>`,
+fit:`<svg viewBox="0 0 220 150" aria-hidden="true"><path d="M10 100h44l12-30 16 56 16-44 10 18h102" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity=".8"/><path class="beat" d="M150 72c-18-12-30-22-30-36 0-10 8-17 17-17 6 0 11 3 13 8 2-5 7-8 13-8 9 0 17 7 17 17 0 14-12 24-30 36z" fill="#ff5a36"/><g class="float"><rect x="40" y="18" width="70" height="8" rx="4" fill="#fff"/><rect x="30" y="6" width="14" height="32" rx="5" fill="#ffc83d"/><rect x="106" y="6" width="14" height="32" rx="5" fill="#ffc83d"/></g></svg>`,
+city:`<svg viewBox="0 0 220 150" aria-hidden="true"><circle class="float" cx="176" cy="34" r="20" fill="#ffc83d"/><path d="M110 150c20-40 50-62 110-62v62z" fill="#3ccf87"/><path d="M140 150c18-26 44-40 80-40v40z" fill="#2fb36b"/><g fill="#fff"><rect x="14" y="56" width="30" height="94" rx="4"/><rect x="50" y="30" width="34" height="120" rx="4"/><rect x="90" y="74" width="26" height="76" rx="4"/></g><g fill="#ffc83d"><rect x="21" y="66" width="7" height="8"/><rect x="31" y="66" width="7" height="8"/><rect x="21" y="84" width="7" height="8"/><rect x="58" y="42" width="7" height="8"/><rect x="70" y="42" width="7" height="8"/><rect x="58" y="60" width="7" height="8"/><rect x="70" y="78" width="7" height="8"/><rect x="96" y="86" width="6" height="8"/><rect x="106" y="100" width="6" height="8"/></g><g fill="#fff"><path d="M168 118l14-12 14 12v20h-28z"/></g><rect x="178" y="126" width="8" height="12" fill="#ff5a36"/></svg>`,
+leisure:`<svg viewBox="0 0 220 150" aria-hidden="true"><circle cx="64" cy="36" r="18" fill="#ffc83d"/><path d="M0 150l60-76 34 40 30-48 96 84z" fill="#fff" opacity=".9"/><path d="M110 66l14-22 14 22-14-6z" fill="#7fe0c9"/><g class="float"><path d="M168 20l24 14-20 18-18-10z" fill="#ff5a36"/><path d="M174 46c-4 14 4 22-6 34" fill="none" stroke="#fff" stroke-width="2"/></g><g transform="translate(70 112)"><path d="M0 0c16-6 30-6 40 2v30C30 24 16 24 0 30z" fill="#ff5a36"/><path d="M80 0c-16-6-30-6-40 2v30c10-8 24-8 40-2z" fill="#ff7a55"/></g></svg>`,
+trophy:`<svg viewBox="0 0 220 150" aria-hidden="true"><g fill="#ffc83d"><path d="M74 20h72v30c0 26-16 44-36 44S74 76 74 50z"/><rect x="100" y="92" width="20" height="18"/><rect x="80" y="108" width="60" height="14" rx="4"/></g><path d="M74 30H56c0 22 10 32 24 34M146 30h18c0 22-10 32-24 34" fill="none" stroke="#ffc83d" stroke-width="7"/><path d="M110 36l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="#fff"/><g fill="#fff"><circle class="twinkle" cx="34" cy="34" r="5"/><circle class="twinkle" cx="186" cy="28" r="6"/><circle class="twinkle" cx="196" cy="94" r="4"/><circle class="twinkle" cx="24" cy="100" r="4"/></g></svg>`};
+const art=l=>ART[l&&l.art]||ART.time;
+
+/* ---------- marking ---------- */
+const grade=(q,a)=>q.t==='gap'?q.a.some(x=>norm(x)===norm(a)):(a!==undefined&&a!==''&&String(a)===String(q.a));
+function flat(groups){const out=[];groups.forEach((g,gi)=>g.qs.forEach((q,qi)=>{const id=gi+'-'+qi;if(q.t==='match')q.items.forEach((it,k)=>out.push({id:id+'-'+k,ok:a=>a===it[1]}));else out.push({id,ok:a=>grade(q,a)})}));return out}
+const tally=(groups,ans)=>{const f=flat(groups);return{n:f.filter(x=>x.ok(ans[x.id])).length,t:f.length}};
+const fb=(ok,ans,why)=>`<p class="fb ${ok?'ok':'bad'}">${ok?'✓ Correct.':'✗ Answer: <b>'+ans+'</b>'+(/[.?!]$/.test(ans)?'':'.')} ${why||''}</p>`;
+const praise=s=>{const r=s.n/s.t;return r===1?'Perfect score!':r>=.75?'Great work! Check the ones you missed below.':r>=.5?'Good effort. Read the explanations below.':'Read the explanations below, then look at the lesson again.'};
+const ring=(n,t)=>{const C=2*Math.PI*38,o=C*(1-n/t);return `<svg class="ring" viewBox="0 0 92 92"><circle cx="46" cy="46" r="38" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="9"/><circle class="fg" cx="46" cy="46" r="38" fill="none" stroke="#ffc83d" stroke-width="9" stroke-linecap="round" style="--c:${C};--o:${o}"/><text x="46" y="54" text-anchor="middle">${n}/${t}</text></svg>`};
+
+function qhtml(groups,ans,chk,set){let n=0;return groups.map((g,gi)=>`<div class="grp"><p class="ins">${g.instr}</p>${g.passage?`<div class="pass">${g.passage}</div>`:''}${g.qs.map((q,qi)=>{const id=gi+'-'+qi;
+ if(q.t==='match'){const keys=Object.keys(q.opts),used=new Set(q.items.map((_,k)=>ans[id+'-'+k]).filter(Boolean));
+  const tray=chk?'':`<p class="mute" style="margin:4px 0">Drag each meaning to the right box, or tap a meaning and then tap a box.</p><div class="tray">${keys.filter(K=>!used.has(K)).map(K=>`<button class="mchip ${M&&M.g===id&&M.k===K?'on':''}" data-act="mchip" data-g="${id}" data-k="${K}" data-s="${set}">${q.opts[K]}</button>`).join('')||'<span class="mute">All matched. Tap a box to change it.</span>'}</div>`;
+  return tray+q.items.map((it,k)=>{n++;const qid=id+'-'+k,a=ans[qid],ok=a===it[1];
+   return `<div class="q"><p><span class="num">${n}</span><b>${it[0]}</b></p><button class="slot ${a?'full':''} ${chk?(ok?'ok':'bad'):''}" data-act="slot" data-g="${id}" data-s="${set}" data-q="${qid}" ${chk?'disabled':''}>${a?q.opts[a]:'Drop a meaning here'}</button>${chk?fb(ok,q.opts[it[1]],''):''}</div>`}).join('')}
+ n++;const a=ans[id],ok=grade(q,a);
+ if(q.t==='gap'){const [b,c]=q.q.split('___');return `<div class="q"><p><span class="num">${n}</span>${b}<input class="g ${chk?(ok?'ok':'bad'):''}" data-s="${set}" data-q="${id}" value="${esc(a)}" ${chk?'disabled':''} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Answer ${n}">${c||''}</p>${chk?fb(ok,q.a[0],q.why):''}</div>`}
+ const tf=q.t==='tfng',opts=tf?['True','False','Not Given']:q.o;
+ return `<div class="q"><p><span class="num">${n}</span>${q.q}</p><div class="opts ${tf?'tf':''}">${opts.map((o,k)=>{const v=tf?o:String(k),sel=a!==undefined&&String(a)===v,right=String(q.a)===v;return `<button class="opt ${chk?(right?'ok':sel?'bad':''):sel?'sel':''}" data-act="pick" data-s="${set}" data-q="${id}" data-v="${esc(v)}" ${chk?'disabled':''}>${o}</button>`}).join('')}</div>${chk?fb(ok,tf?q.a:q.o[q.a],q.why):''}</div>`
+}).join('')}</div>`).join('')}
+
+/* ---------- stats ---------- */
+function streak(){const days=new Set(Object.values(S.p).map(p=>p.doneAt).filter(Boolean));const d=new Date();if(!days.has(ymd(d)))d.setDate(d.getDate()-1);let n=0;while(days.has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n}
+function avg(){const ds=Object.values(S.p).filter(p=>p.phase==='done'&&p.total);return ds.length?Math.round(100*ds.reduce((a,p)=>a+p.score/p.total,0)/ds.length):0}
+
+/* ---------- views ---------- */
+const bandSm=(t,s,bar='')=>`<header class="band sm"><div class="wrap"><div class="top"><button class="back" data-act="home">← Home</button><span>${s}</span></div><h2 class="bt">${t}</h2>${bar}</div></header>`;
+const nav=(a,b)=>`<div class="nav"><div class="wrap">${a}${b}</div></div>`;
+const none='<span></span>';
+
+function home(){
+ const total=L.length,i=Math.min(S.i,total),wk=L[Math.min(i,total-1)].week,stk=streak(),done=L.filter(l=>S.p[l.id]&&S.p[l.id].phase==='done').length;let hero,kind='Grammar';
+ if(i>=total){kind='Review';hero=`<span class="pill">Week ${wk} complete</span><h1>All done for now</h1><p class="subt">Great work. New lessons will appear here soon.</p>`;hero=`<div class="hero"><div>${hero}</div><div class="art">${ART.trophy}</div></div>`}
+ else{const l=L[i],p=ps(i),prev=i>0?S.p[L[i-1].id]:null;kind=l.kind;
+  const untouched=p.phase===first(i)&&p.rs==='cards'&&!p.deck&&!p.sec&&!Object.keys(p.ra).length&&!Object.keys(p.qa).length;
+  const rest=prev&&prev.doneAt===today()&&untouched;
+  const order=first(i)==='review'?['review','learn','quiz']:['learn','quiz'],names={review:'Review',learn:'Learn',quiz:'Test'},at=order.indexOf(p.phase);
+  const label=rest?'Start it anyway':untouched?(order[0]==='review'?'Start with the review':'Start the lesson'):'Continue';
+  hero=rest?`<div class="hero"><div><span class="pill">✓ Today's lesson is done</span><h1>See you tomorrow</h1><p class="subt">Next up: <b>${l.title}</b>.</p></div><div class="art">${ART.trophy}</div></div><div class="acts"><button class="btn" data-act="go">${label}</button></div>`
+  :`<div class="hero"><div><span class="pill">Day ${l.day} · ${l.kind}</span><h1>${l.title}</h1><p class="subt">${l.sub}<br><small>${l.book}</small></p></div><div class="art">${art(l)}</div></div><div class="steps">${order.map((o,k)=>`<span class="${k<at?'did':k===at?'now':''}">${k<at?'✓ ':''}${names[o]}</span>`).join('')}</div><button class="btn" data-act="go">${label} →</button>`}
+ app.dataset.k=kind;
+ return `<header class="band"><div class="wrap"><div class="top"><b>IELTS Daily</b>${stk?`<span class="pill sun">🔥 ${stk}-day streak</span>`:''}<span class="pill">Week ${wk}</span></div>${hero}</div></header>
+<main class="wrap anim"><div class="stats"><div class="s1"><b>${stk}</b><span>day streak</span></div><div class="s2"><b>${done}/${total}</b><span>lessons done</span></div><div class="s3"><b>${done?avg()+'%':'–'}</b><span>average score</span></div></div>
+<h2 class="lh">This week</h2><div class="list">${L.map((l,k)=>{const p=S.p[l.id],dn=p&&p.phase==='done',cur=k===i;
+ return `<button class="row ${dn?'done':cur?'cur':''}" data-k="${l.kind}" data-act="open" data-i="${k}" ${!dn&&!cur?'disabled':''}><span class="n">${dn?'✓':l.day}</span><span class="t">${l.title}<small><span class="tag">${l.kind}</span>${l.book}</small></span><span class="s">${dn&&p.total?p.score+' / '+p.total:cur?'Today':''}</span></button>`}).join('')}</div>
+<footer><p>Your progress is saved on this phone, in this browser. Finished lessons can be opened again for practice.</p><details><summary>Back up or move progress</summary><p>Copy your progress code and keep it somewhere safe. To restore, paste a code and press Restore.</p><button class="btn ghost" data-act="copy">Copy my progress code</button><textarea id="code" rows="3" placeholder="Paste a progress code here"></textarea><button class="btn ghost" data-act="restore">Restore</button><p id="msg" role="status"></p></details><button class="again" data-act="replay">See the welcome again ❤️</button></footer></main>`}
+
+function review(){const pl=L[V.i-1],p=st(),n=pl.cards.length;CW=Object.assign({},ALLW,pl.words);app.dataset.k=pl.kind;
+ if(!p.deck)p.deck=[...Array(n).keys()];
+ if(p.rs==='cards'&&p.deck.length){const c=pl.cards[p.deck[0]],learned=n-p.deck.length;
+  return bandSm('Yesterday: '+pl.title,`Flashcards · ${learned} of ${n} learned`,`<div class="bar">${pl.cards.map((_,j)=>`<i class="${j<learned?'on':''}"></i>`).join('')}</div>`)+`<main class="wrap sec anim"><p class="mute">Tap to flip. Swipe right if you knew it, left to see it again.</p><div class="deck"><button class="card3d" data-act="flip" aria-label="Flashcard: tap to flip"><span class="inner"><span class="face cf">${c.f}</span><span class="face cb"><span><small>${c.f}</small><br>${c.b}</span></span></span></button></div><div class="cbtn"><button class="btn soft" data-act="again">↺ Again</button><button class="btn" data-act="know">✓ Knew it</button></div><button class="skip" data-act="skipcards">Skip to the questions</button></main>`}
+ const g=[{instr:`Quick check on yesterday: ${pl.review.length} questions.`,qs:pl.review}],sc=p.rchk?tally(g,p.ra):null;
+ return bandSm('Yesterday: '+pl.title,'Quick check')+`<main class="wrap sec anim">${sc?`<div class="score">${ring(sc.n,sc.t)}<span>${sc.n===sc.t?'Perfect! You remember it well.':'Read the answers below, then start today\'s lesson.'}</span></div>`:''}${qhtml(g,p.ra,p.rchk,'r')}</main>`+nav(`<button class="btn ghost" data-act="cards">Cards</button>`,p.rchk?`<button class="btn" data-act="rdone">Today's lesson →</button>`:`<button class="btn" data-act="rcheck">Check answers</button>`)}
+
+function listenHtml(l){return `<p>Listen once without the transcript, then again with it. Write down 5 useful phrases.</p><div class="listen">${l.listen.map(e=>{const sfs=/success/i.test(e.src),ic=sfs?'<svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>':'<b style="font-size:13px;letter-spacing:.5px">BBC</b>';
+ const inner=`<span class="ic">${ic}</span><span><b>${e.title}</b><small>${e.src}${e.url?'':' · search for it in your podcast app'}</small></span>${e.url?'<span class="go">Open ↗</span>':''}`;
+ return e.url&&/^https:\/\//.test(e.url)?`<a class="ep ${sfs?'sfs':'bbc'}" href="${esc(e.url)}" target="_blank" rel="noopener">${inner}</a>`:`<div class="ep ${sfs?'sfs':'bbc'}">${inner}</div>`}).join('')}</div>`}
+
+function learn(){const l=L[V.i],p=st(),ss=secs(l),k=Math.min(p.sec,ss.length-1),s=ss[k];CW=l.kind==='Review'?ALLW:(l.words||{});app.dataset.k=l.kind;
+ const bar=`<div class="bar">${ss.map((_,j)=>`<i class="${j<=k?'on':''}"></i>`).join('')}</div>`;
+ const body=s.wl?`<p>All the new words from this lesson. Tap a card to see its meaning and hear it.</p><div class="wgrid">${Object.keys(l.words).map(w=>`<button class="wcard" data-act="word" data-k="${w}"><i>${l.words[w].pic||'💬'}</i>${l.words[w].w}</button>`).join('')}</div>`:s.ls?listenHtml(l):rich(s.body);
+ return bandSm(l.title,`${l.kind} · part ${k+1} of ${ss.length}${V.pr?' · practice':''}`,bar)+`<main class="wrap sec anim"><h2 class="sh2"><span class="sn">${k+1}</span>${s.h}</h2>${body}</main>`+nav(k>0?`<button class="btn ghost" data-act="sec" data-d="-1">Back</button>`:none,`<button class="btn" data-act="sec" data-d="1">${k+1<ss.length?'Next →':'Start the test →'}</button>`)}
+
+function quiz(){const l=L[V.i],p=st();app.dataset.k=l.kind;const sc=p.chk?tally(l.quiz,p.qa):null;
+ return bandSm(l.title,`Test${V.pr?' · practice':''}`)+`<main class="wrap sec anim">${sc?`<div class="score">${ring(sc.n,sc.t)}<span>${praise(sc)}</span></div>`:'<p class="mute">IELTS-style questions on today\'s lesson. Answer them all, then press Check answers.</p>'}${qhtml(l.quiz,p.qa,p.chk,'q')}</main>`+nav(`<button class="btn ghost" data-act="sec" data-d="0">Lesson</button>`,p.chk?(V.pr?`<button class="btn" data-act="retake">Try again</button>`:`<button class="btn" data-act="finish">Finish lesson ✓</button>`):`<button class="btn" data-act="check">Check answers</button>`)}
+
+function done(){const l=L[V.i],p=S.p[l.id],nx=L[V.i+1],stk=streak();app.dataset.k=l.kind;
+ return `<header class="band full"><div class="wrap"><div class="top"><b>IELTS Daily</b>${stk?`<span class="pill sun">🔥 ${stk}-day streak</span>`:''}</div><div class="hero"><div><span class="pill">Day ${l.day} complete</span><h1>Well done!</h1></div><div class="art">${ART.trophy}</div></div><div class="score" style="background:rgba(255,255,255,.14)">${ring(p.score,p.total)}<span>${praise({n:p.score,t:p.total})}</span></div><p class="subt" style="position:relative;z-index:1">${nx?`Next time: <b>${nx.title}</b>. It starts with a quick review of today.`:'That was the last lesson for now. New lessons are coming soon.'}</p><div class="acts"><button class="btn" data-act="home">Back to home</button>${nx?`<button class="btn ghost" data-act="go">Start next lesson now</button>`:''}</div></div></header>`}
+
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" stroke-linejoin="round"/></svg>';
+const floaters=()=>[8,22,40,61,78,90].map((x,k)=>`<span class="fh" style="left:${x}%;bottom:-10vh;animation-delay:${k*1.1}s">${k%2?'💕':'❤️'}</span>`).join('');
+const LOVE={"s":"uoFG1dXlCro5P5hSVeFEOg==","iv":"a2p1HL4sWl8/SFBP","c":"RBmyZMz3OXIf/Jk+pUBAOqjB3eFQxxE/N0xHap/WL6rs9zrDSd3MOsORLtPTYZeyv5kK1Sx9vsYcHf21Lj6IG9oczIoQu+aD0C9wzAn36QpTdG/bOlrQrTpt72Xjkca9mEKqJ8LrzcfpKuII28pCIh3E98ogwemvs4/lk6yJiNd3VtF5RSpnOQbto8PZOisoZK64lzbDbYxpRXS8Fjl7lLMgNNQoMlilZx+BKpGHvMjAevm2VLKxK6tdS+pwhVs7RdNM1qIHkuZkG96gfZc2coMdfva7ZKm/SHh8QqhFHztZ4E7wFela4YzYOknLBjTXqPsYPzkHNJ5dHgA2JmCW/z1Hm+YnovuwsQvzapNA++8t7PfSC4d5RZabYvhgfZLdyH5HIz2SPPgqCtQxQqkcTvIXkiMKVzeboD00yhSbiI41Om0hSNhSzIbbV8CN3mrE8oH5Ln56dpzr7g9rLDg/w5MnOOgc+ujWPJ2D4ViJvHLjnCP09vkaZKqv0N+a9Wlj2sQdr7KPUieJBBKUTsYXhVW7RLxScgHu"};
+const b64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function unlock(raw){const d=String(raw).replace(/\D/g,''),c=[d];if(/^20\d{6}$/.test(d))c.push(d.slice(6,8)+d.slice(4,6)+d.slice(0,4));
+ for(const pw of c){try{const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(LOVE.s),iterations:200000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(LOVE.iv)},key,b64(LOVE.c));return JSON.parse(new TextDecoder().decode(pt))}catch(e){}}return null}
+function lock(){app.dataset.k='Love';const ok=!!(window.crypto&&crypto.subtle);
+ return `<header class="band intro"><div class="wrap">${floaters()}<span class="lock" role="img" aria-label="locked">🔐</span><h1>This app is for one special person</h1><div id="pwf"><label for="pw" class="hint">Enter the password to open it.<br><b>Hint:</b> the date we started talking, in the English calendar. Type it as 8 numbers: day, month, year.</label><input id="pw" class="pw" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="DDMMYYYY" aria-describedby="err"><p class="err" id="err" role="status">${ok?'':'Please open this link in Chrome or Safari.'}</p><button type="button" class="btn" id="pwgo" ${ok?'':'disabled'}>Open ❤️</button></div></div></header>`}
+function intro(){app.dataset.k='Love';const n=V.star||0,T=S.love;
+ if(!V.step)return `<header class="band intro"><div class="wrap">${floaters()}<span class="bigheart" role="img" aria-label="heart">❤️</span><h1>${T.title}<em>${T.name}</em></h1><button class="btn" data-act="intro1">Continue →</button></div></header>`;
+ return `<header class="band intro"><div class="wrap">${floaters()}<h1>${T.q}</h1><div class="stars" role="group" aria-label="Choose from 1 to 5 stars">${[1,2,3,4,5].map(k=>`<button class="star ${k<=n?'on':''}" data-act="star" data-n="${k}" aria-label="${k} star${k>1?'s':''}" ${n?'disabled':''}>${STAR}</button>`).join('')}</div>${n&&V.shown?`<div class="ans">${T.ans}</div><button class="btn" data-act="introdone">Start learning ❤️</button>`:''}</div></header>`}
+const VIEWS={home,review,learn,quiz,done,intro,lock};
+function render(){app.innerHTML=VIEWS[V.v]()}
+
+/* ---------- actions ---------- */
+function act(a,d,el){const y=scrollY;let top=true;
+ if(a==='intro1'){V={v:'intro',step:1};save();render();scrollTo(0,0);return}
+ else if(a==='star'){if(V.star)return;V.star=+d.n;render();setTimeout(()=>{V.shown=true;render();confetti(true)},calm?0:700);return}
+ else if(a==='introdone'){S.intro=true;V={v:'home',i:0,pr:false}}
+ else if(a==='replay'){V=S.love?{v:'intro',step:0}:{v:'lock'}}
+ else if(a==='home'){V={v:'home',i:0,pr:false}}
+ else if(a==='go'){if(S.i>=L.length)V={v:'home',i:0,pr:false};else{const p=ps(S.i);V={v:p.phase==='done'?'home':p.phase,i:S.i,pr:false}}}
+ else if(a==='open'){const i=+d.i;if(i===S.i)return act('go');T={phase:'learn',sec:0,qa:{},chk:false};V={v:'learn',i,pr:true}}
+ else if(a==='flip'){el.classList.toggle('on');return}
+ else if(a==='know'||a==='again'){const p=st();const c=p.deck.shift();if(a==='again')p.deck.push(c);if(!p.deck.length)p.rs='qs'}
+ else if(a==='skipcards'){st().rs='qs'}
+ else if(a==='cards'){const p=st();p.rs='cards';p.deck=[...Array(L[V.i-1].cards.length).keys()]}
+ else if(a==='rcheck'){const p=st();p.rchk=true;p.rscore=tally([{qs:L[V.i-1].review}],p.ra).n}
+ else if(a==='rdone'){const p=st();p.phase='learn';p.sec=0;V.v='learn'}
+ else if(a==='sec'){const p=st(),n=secs(L[V.i]).length;if(+d.d===0){p.phase='learn';p.sec=n-1;V.v='learn'}else{p.sec=Math.max(0,p.sec+(+d.d));if(p.sec>=n){p.sec=n-1;p.phase='quiz';V.v='quiz'}}}
+ else if(a==='pick'){const p=st();if(d.s==='r'?p.rchk:p.chk)return;(d.s==='r'?p.ra:p.qa)[d.q]=d.v;top=false}
+ else if(a==='mchip'){M=M&&M.g===d.g&&M.k===d.k?null:{g:d.g,k:d.k};top=false}
+ else if(a==='slot'){const p=st(),o=d.s==='r'?p.ra:p.qa;if(M&&M.g===d.g){o[d.q]=M.k;M=null}else if(o[d.q]){delete o[d.q]}else return;top=false}
+ else if(a==='check'){const p=st();p.chk=true;M=null;const s=tally(L[V.i].quiz,p.qa);p.score=s.n;p.total=s.t}
+ else if(a==='finish'){const p=st();p.phase='done';p.doneAt=today();if(V.i===S.i)S.i=V.i+1;V.v='done'}
+ else if(a==='retake'){T.qa={};T.chk=false}
+ else if(a==='word'){openWord(d.k);return}
+ else if(a==='copy'){copyCode();return}
+ else if(a==='restore'){restore();return}
+ else return;
+ if(!V.pr||a==='home')save();render();scrollTo(0,top?0:y);
+ if(a==='finish')confetti()}
+
+/* ---------- word sheet + speech ---------- */
+const canSpeak='speechSynthesis' in window;
+function speak(t){if(!canSpeak)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.9;const v=speechSynthesis.getVoices().find(v=>/en[-_]GB/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function openWord(k){const w=CW[k]||ALLW[k];if(!w)return;sheet.dataset.k=app.dataset.k||'';
+ sheet.innerHTML=`<div class="in" role="dialog" aria-modal="true" aria-label="${esc(w.w)}"><div class="wh"><span class="pic">${w.pic||'💬'}</span><div><h2>${w.w}</h2><p class="mute">${w.pos}</p></div><button class="x" data-x="1" aria-label="Close">×</button></div><p>${w.en}</p><p class="exs"><i>${w.ex}</i></p><div class="wb">${canSpeak?`<button class="btn soft" data-say="w">🔊 Word</button><button class="btn soft" data-say="ex">🔊 Example</button>`:''}<button class="btn ghost" data-fa="1">Persian · فارسی</button></div><p class="fa" lang="fa" hidden>${w.fa}</p></div>`;
+ sheet._w=w;sheet.hidden=false;sheet.querySelector('.x').focus()}
+const closeWord=()=>{sheet.hidden=true;sheet.innerHTML='';if(canSpeak)speechSynthesis.cancel()};
+sheet.addEventListener('click',e=>{if(e.target===sheet||e.target.closest('[data-x]'))return closeWord();const s=e.target.closest('[data-say]');if(s)return speak(s.dataset.say==='w'?sheet._w.w:sheet._w.ex);const f=e.target.closest('[data-fa]');if(f){const p=sheet.querySelector('.fa');p.hidden=!p.hidden;f.textContent=p.hidden?'Persian · فارسی':'Hide Persian'}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)closeWord()});
+
+/* ---------- confetti ---------- */
+function confetti(h){if(calm)return;const c=document.createElement('canvas');c.className='conf';document.body.appendChild(c);const W=c.width=innerWidth,H=c.height=innerHeight,x=c.getContext('2d');const cols=['#ff5a36','#ffc83d','#2148c0','#0b8a75','#7438c4','#ff8fb1','#7fe0c9'];
+ const P=Array.from({length:150},()=>({x:W/2+(Math.random()-.5)*120,y:H*.3,vx:(Math.random()-.5)*13,vy:-Math.random()*13-4,r:Math.random()*7+5,c:h?['❤️','💕','💖','💗'][Math.random()*4|0]:cols[Math.random()*cols.length|0],a:Math.random()*6,va:(Math.random()-.5)*.3}));let t=0;
+ (function f(){t++;x.clearRect(0,0,W,H);for(const p of P){p.vy+=.33;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);if(h){x.font=(p.r*3)+'px system-ui';x.fillText(p.c,0,0)}else{x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2)}x.restore()}if(t<170)requestAnimationFrame(f);else c.remove()})()}
+
+/* ---------- backup ---------- */
+const say=t=>{const m=document.getElementById('msg');if(m)m.textContent=t};
+function copyCode(){const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));const ta=document.getElementById('code');ta.value=code;ta.select();
+ try{navigator.clipboard.writeText(code).then(()=>say('Copied. Keep it somewhere safe.'),()=>say('The code is in the box. Select it and copy it.'))}catch(e){say('The code is in the box. Select it and copy it.')}}
+function restore(){try{const o=JSON.parse(decodeURIComponent(escape(atob(document.getElementById('code').value.trim()))));if(!o||!o.p||typeof o.i!=='number')throw 0;S=o;save();V={v:'home',i:0,pr:false};render();scrollTo(0,0)}catch(e){say('That code did not work. Check it and try again.')}}
+
+/* ---------- pointer: swipe cards, drag chips ---------- */
+let D=null;
+app.addEventListener('pointerdown',e=>{const card=e.target.closest('.card3d'),chip=e.target.closest('.mchip');
+ if(card)D={type:'card',el:card,x0:e.clientX,y0:e.clientY,dx:0};
+ else if(chip){D={type:'chip',el:chip,x0:e.clientX,y0:e.clientY,moved:false,ghost:null};if(e.pointerType==='mouse')e.preventDefault()}});
+addEventListener('pointermove',e=>{if(!D)return;const dx=e.clientX-D.x0,dy=e.clientY-D.y0;
+ if(D.type==='card'){if(Math.abs(dx)<8&&!D.drag)return;D.drag=true;D.dx=dx;D.el.classList.add('drag');D.el.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;D.el.classList.toggle('yes',dx>60);D.el.classList.toggle('no',dx<-60)}
+ else{if(!D.moved&&Math.hypot(dx,dy)<8)return;if(!D.moved){D.moved=true;D.ghost=D.el.cloneNode(true);D.ghost.classList.add('ghostchip','on');document.body.appendChild(D.ghost)}
+  D.ghost.style.left=e.clientX+'px';D.ghost.style.top=e.clientY+'px';document.querySelectorAll('.slot.hot').forEach(s=>s.classList.remove('hot'));const s=document.elementFromPoint(e.clientX,e.clientY);const sl=s&&s.closest('.slot');if(sl&&sl.dataset.g===D.el.dataset.g)sl.classList.add('hot')}});
+function endDrag(e){if(!D)return;const d=D;D=null;
+ if(d.type==='card'){if(!d.drag)return;suppress=true;setTimeout(()=>suppress=false,50);const el=d.el;el.classList.remove('drag');
+  if(Math.abs(d.dx)>90){el.style.transform=`translateX(${d.dx>0?600:-600}px) rotate(${d.dx>0?25:-25}deg)`;setTimeout(()=>act(d.dx>0?'know':'again',{},el),calm?0:220)}else{el.style.transform='';el.classList.remove('yes','no')}}
+ else if(d.moved){suppress=true;setTimeout(()=>suppress=false,50);d.ghost.remove();document.querySelectorAll('.slot.hot').forEach(s=>s.classList.remove('hot'));
+  const s=e&&document.elementFromPoint(e.clientX,e.clientY),sl=s&&s.closest('.slot');
+  if(sl&&sl.dataset.g===d.el.dataset.g&&!sl.disabled){M={g:d.el.dataset.g,k:d.el.dataset.k};act('slot',sl.dataset,sl)}}}
+addEventListener('pointerup',endDrag);addEventListener('pointercancel',()=>endDrag(null));
+
+app.addEventListener('click',e=>{if(suppress)return;const b=e.target.closest('[data-act]');if(b&&!b.disabled)act(b.dataset.act,b.dataset,b)});
+const onInput=e=>{const t=e.target;if(!t.dataset||!t.dataset.q||t.matches('button'))return;const p=st();if(t.dataset.s==='r'?p.rchk:p.chk)return;(t.dataset.s==='r'?p.ra:p.qa)[t.dataset.q]=t.value;if(!V.pr)save()};
+app.addEventListener('input',onInput);
+async function tryPw(){const f=document.getElementById('pwf');if(!f)return;const inp=f.querySelector('#pw'),er=f.querySelector('#err'),btn=f.querySelector('#pwgo');if(btn.disabled)return;btn.disabled=true;er.textContent='Checking…';
+ const t=await unlock(inp.value);if(t){S.love=t;save();V={v:'intro',step:0};render();scrollTo(0,0)}else{btn.disabled=false;er.textContent='Not quite. Try again ❤️';inp.animate&&!calm&&inp.animate([{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'none'}],{duration:300})}}
+app.addEventListener('click',e=>{if(e.target.closest('#pwgo'))tryPw()});
+app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pw'){e.preventDefault();tryPw()}});
+app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input.g'))e.target.blur()});
+
+if(!L.length)app.innerHTML='<div class="wrap sec"><h2>Lessons could not load</h2><p>Please refresh the page.</p></div>';else{if(!S.love)V={v:'lock'};else if(!S.intro)V={v:'intro',step:0};render()}
+}
+</script>
+</body>
+</html>
